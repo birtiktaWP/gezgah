@@ -1,7 +1,7 @@
 name: gezgah
 description: "Gezgah - yakınındaki en iyi yerleri keşfet."
 publish_to: 'none'
-version: 1.0.35+81
+version: 1.0.36+82
 
 environment:
   sdk: ^3.11.4
