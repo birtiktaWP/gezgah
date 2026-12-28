@@ -41,8 +41,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   static const List<String> _legalDocs = [
     'Kullanıcı Sözleşmesi',
     'Gizlilik ve Kişisel Veriler Aydınlatma Metni',
-    'Açık Rıza Beyanları',
-    'Ticari Elektronik İleti İzni',
   ];
 
   /// Sunucudan gelen sözleşme listesi (SOZLESMELER.md); boşsa yedek kullanılır.

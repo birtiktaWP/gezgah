@@ -864,22 +864,8 @@ class SozlesmeRepository {
       ozet: 'Hangi verilerin neden işlendiği, çerezler ve hakların.',
       yururlukTarihi: '2026-12-16',
     ),
-    Sozlesme(
-      slug: 'acik-riza-beyanlari',
-      baslik: 'Açık Rıza Beyanları',
-      surum: 'acikriza-v2',
-      tip: 'opsiyonel',
-      ozet: 'Konum ve kişiselleştirilmiş öneri için isteğe bağlı rızalar.',
-      yururlukTarihi: '2026-12-16',
-    ),
-    Sozlesme(
-      slug: 'ticari-ileti-izni',
-      baslik: 'Ticari Elektronik İleti İzni',
-      surum: 'ileti-v1',
-      tip: 'opsiyonel',
-      ozet: 'Kampanya ve tanıtım iletileri için isteğe bağlı izin.',
-      yururlukTarihi: '2026-12-16',
-    ),
+    // Açık Rıza Beyanları ve Ticari İleti İzni listede gösterilmez (sunucuda
+    // da pasif); metinleri ilgili özellik eklendiğinde kLegalTexts'ten açılır.
   ];
 
   /// Sunucudaki liste yeni sete geçti mi (birleşik aydınlatma metni var mı)?

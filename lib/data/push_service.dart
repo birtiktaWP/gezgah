@@ -42,6 +42,9 @@ class PushService {
   final ValueNotifier<bool> izinVar = ValueNotifier<bool>(true);
 
   bool _ready = false;
+
+  /// OneSignal başlatması tamamlandı mı (izin değeri artık gerçek mi)?
+  bool _izinOkundu = false;
   String? _boundUserId; // OneSignal'e bağlı üye id'si (external_id)
 
   // Uygulama açılırken (navigator hazır olmadan) dokunulan bildirim.
@@ -59,12 +62,22 @@ class PushService {
       OneSignal.Debug.setLogLevel(
         kDebugMode ? OSLogLevel.warn : OSLogLevel.none,
       );
-      OneSignal.initialize(appId);
+      // initialize asenkron: bitene kadar SDK'nın `permission` değeri hep
+      // false döner. İzin ancak başlatma tamamlanınca okunur (aksi halde izin
+      // vermiş kullanıcıda da "Bildirimler kapalı" kartı görünüyordu).
+      OneSignal.initialize(appId).then((_) {
+        _izinOkundu = true;
+        izniYenile();
+      }).catchError((Object e) {
+        debugPrint('OneSignal başlatılamadı: $e');
+      });
       OneSignal.Notifications.addClickListener(_onClick);
       // İzin değişince (istem penceresi / cihaz ayarları) kart güncellensin.
-      OneSignal.Notifications.addPermissionObserver((v) => izinVar.value = v);
+      OneSignal.Notifications.addPermissionObserver((v) {
+        _izinOkundu = true;
+        izinVar.value = v;
+      });
       _ready = true;
-      izinVar.value = OneSignal.Notifications.permission;
     } catch (e) {
       debugPrint('OneSignal başlatılamadı: $e');
       return;
@@ -112,7 +125,8 @@ class PushService {
   /// İzni yeniden okur (uygulama ön plana dönünce; kullanıcı cihaz
   /// ayarlarından açmış olabilir).
   void izniYenile() {
-    if (!_ready) return;
+    // SDK başlatılmadan okunan değer güvenilmez (hep false) → kart gizli kalır.
+    if (!_ready || !_izinOkundu) return;
     try {
       izinVar.value = OneSignal.Notifications.permission;
     } catch (_) {}

@@ -1,0 +1,193 @@
+# Gezgah — Teknopark başvurusu ek açıklamaları
+
+Hazırlanma: 28.12.2026. Sayılar canlı sistemden (gezgah_v3 veritabanı ve kaynak kod) bu tarihte okundu. Kişisel veri kullanılmadı, yalnız toplu sayılar verildi.
+
+İstenen dört madde:
+1. Gezgah ve Gezgah Pro'nun alternatiflerden ayrışan teknolojik özellikleri
+2. KEDY'de kullanılan üçüncü taraf API'ler ve girişimin özgün yazılım katkısı
+3. Doğrulanmış işletmelerin aktif kullanım durumu; rezervasyon, sipariş ve diğer işlem verileri
+4. Başvuru formu ile sunumdaki kuruluş tarihi farkı (bkz. §4, bilgi gerekiyor)
+
+---
+
+## 1. Ayrışan teknolojik özellikler
+
+Gezgah üç parçadan oluşur:
+- **Gezgah:** son kullanıcı mobil uygulaması (iOS, Android) ve gezgah.com.
+- **Gezgah Pro:** işletme paneli ve mobil uygulaması.
+- **QR menü:** masadaki müşterinin telefonundan açılan menü.
+
+Üçü aynı veri tabanını ve aynı yapay zekâ asistanını (KEDY) kullanır. Genel harita uygulamaları, tek başına QR menü sağlayıcıları ve rezervasyon platformları bu üç işlevden genellikle yalnız birini sunar.
+
+### 1.1 Gezgah (kullanıcı uygulaması)
+
+| Özellik | Nasıl çalışıyor | Ölçek (28.12.2026) |
+|---|---|---|
+| **Ürün düzeyinde arama** | Arama yalnız mekân adına değil, menüdeki ürünlere de iner: "yakınımda latte", "glütensiz pizza" gibi sorgular ürün + fiyat + mekân olarak döner. İndirimli fiyat da ürün satırında gösterilir. | 163.010 menü ürünü, 987 mekân |
+| **Menü zenginleştirme (AI)** | Ürünlere kalori, alerjen, içindekiler ve 4 dilde (EN/DE/RU/AR) çeviri yapay zekâ ile eklenir. Her alan değişikliği eski ve yeni değeri ve kullanılan modelin adıyla kayıt altına alınır. | 507.506 alan güncelleme kaydı; doğrulanmış işletmelerde 14.206 ürün 5 dilde, 13.702 üründe kalori, 8.784 üründe alerjen |
+| **Diğer QR menü sistemlerinden otomatik aktarım** | İşletmenin başka bir QR menü sağlayıcısındaki menüsü (sayfa bağlantısından) okunup Gezgah menüsüne dönüştürülür; hatalı satırlar ayrı bir kuyrukta işaretlenir. | 80.265 aktarılan satır, 469 mekân |
+| **Kara yolu mesafesi** | Kuş uçuşu mesafe, İstanbul'a özgü katsayılarla (Avrupa/Anadolu yakası farkı, Adalar) yaklaşık yol mesafesine çevrilir; "yakındakiler" sıralaması buna göre yapılır. | Kendi algoritmamız (`Mesafe.php`) |
+| **Açık alan verisi** | Restoran ve kafelerin yanında otopark, plaj ve mesire alanları ücret, özellik ve açık/kapalı bilgisiyle listelenir. | 888 restoran, 1.104 otopark, 77 plaj, 41 mesire (yayında) |
+| **"Şu an açık" hesaplaması** | Çalışma saatleri gece yarısını aşan dilimler dâhil cihaz saatine göre değerlendirilir; liste anlık filtrelenir. | Tüm yayındaki mekânlar |
+| **Kampanya + QR doğrulama** | Kampanya, işletmenin Gezgah Pro'da gösterdiği QR kod uygulamayla okutulunca kullanılmış sayılır. Kontenjan okutma sırasına göre düşer, kişi başı tek kullanım sunucuda kontrol edilir. | 4 kampanya, 4 QR kullanım (pilot) |
+| **Rezervasyon kuralları** | İşletmenin gün bazlı rezervasyon saatleri sunucuda doğrulanır, uygulama yalnız uygun 15 dakikalık dilimleri sunar. Telefon SMS koduyla doğrulanır. | 50 rezervasyon (§3) |
+| **Gezi rotaları** | Kullanıcı sıralı mekân listesi oluşturur, durak başına ürün ve harcama ekler, rotayı paylaşır; diğer kullanıcılar beğenir ve yorum yapar. | Yeni (Aralık 2026 itibarıyla ücretsiz) |
+
+### 1.2 Gezgah Pro (işletme paneli)
+
+- **Tek panelden QR menü, sipariş, rezervasyon, kampanya ve garson çağırma** yönetimi. İşletme web panelinden veya Pro mobil uygulamasından yönetir.
+- **Yapay zekâ destekli işletme raporu:** Az talep gören ürünler dönemsel olarak tespit edilip işletmeye öneri olarak iletilir (165 rapor, 12 işletme).
+- **Personel yetkilendirme:** Garson/personel hesapları işletme sahibinden ayrı yetkiyle çalışır (12 personel hesabı).
+- **Anlık bildirim ve WhatsApp:** Yeni sipariş/rezervasyon için Pro uygulamasına push (2.381 bildirim), müşteriye rezervasyon onay/iptal WhatsApp mesajı (78 gönderim, tamamı başarılı).
+- **Pro içinde KEDY:** İşletme sahibi menüsünü konuşarak günceller: toplu fiyat değişikliği, ürün açma/kapama, kategori sıralama, menü analizi, harici menü aktarımı (bkz. §2).
+
+---
+
+## 2. KEDY: üçüncü taraf hizmetler ve özgün katkı
+
+### 2.1 Mimari (kısaca)
+
+KEDY, `kedy.gezgah.com` adresinde çalışan, **kendi geliştirdiğimiz bir PHP servisidir**. Akış:
+1. Kullanıcının mesajı ve kanal bilgisi (QR menü / uygulama / Pro / ERP) KEDY'ye gelir.
+2. KEDY mesajı, **kendi tanımladığımız araç (tool) listesiyle** birlikte dil modeline gönderir.
+3. Dil modeli yalnızca hangi aracın hangi parametreyle çağrılacağına karar verir.
+4. Aracı **KEDY çalıştırır**: Gezgah veri tabanında sorgu yapar, sipariş/rezervasyon oluşturur, menüyü günceller.
+5. Sonuç modele geri verilir, model yanıt metnini yazar.
+6. KEDY yanıtı doğrulanmış mekân/ürün kartlarıyla birlikte istemciye döner.
+
+Mekân, menü, fiyat ve rezervasyon bilgisi **modelin hafızasından gelmez**, her zaman Gezgah veri tabanından okunur. Böylece yanlış mekân veya fiyat uydurma (halüsinasyon) riski düşer.
+
+### 2.2 Kullanılan üçüncü taraf hizmetler
+
+| Hizmet | Ne için | Not |
+|---|---|---|
+| **OpenAI API** (Chat Completions, araç çağırma) | Doğal dil anlama, araç seçimi ve yanıt metni | Model kanal bazında yapılandırılır; şu an QR menü, uygulama ve Pro için `gpt-6-luna`. Model değişimi tek ayarla yapılır, kod değişmez. |
+| Google Maps Platform | Harita, konum, yol tarifi bağlantısı | Uygulama ve web |
+| Apple App Store / Google Play Developer API | Abonelik satın alma doğrulaması | Gezgah Plus |
+| OneSignal | Anlık bildirim (iOS/Android) | Gezgah ve Gezgah Pro |
+| Birsend | WhatsApp mesajları (rezervasyon onay/iptal) | |
+| Verimor | SMS doğrulama kodu | Üye girişi, rezervasyon |
+| Firebase (Google Analytics) | Uygulama kullanım ölçümü | Reklam kimliği toplanmaz |
+| Redis (kendi sunucumuzda) | Önbellek, hız sınırlama | Üçüncü taraf hizmet değil, açık kaynak yazılım |
+
+Sunucular ve veri tabanı Türkiye'dedir. Yurt dışına yalnız ilgili hizmetin gerektirdiği veri gider (ör. OpenAI'ye yalnız sohbet metni). Kullanıcı konumunun koordinatı modele **verilmez**; mesafe hesabı KEDY içinde yapılır.
+
+### 2.3 Girişimin özgün yazılım katkısı
+
+Dil modeli dışındaki her şey Gezgah ekibince geliştirildi:
+
+- **96 özel araç:** Ana araç seti 83 araç; ayrıca 12 menü yönetim aracı ve 1 dışa aktarma aracı. Örnekler:
+  - *Masadaki müşteri (QR):* menüyü göster, ürün içeriği/kalori/alerjen sor, popüler ve en beğenilen ürünler, **sipariş oluştur**, siparişini iptal et, **garson çağır**, **SMS doğrulamalı rezervasyon oluştur**.
+  - *Uygulama kullanıcısı:* ürün düzeyinde mekân arama (ilçe, özellik, açık/kapalı, mesafe), favorilerim, mekân/yemek kartları göster.
+  - *İşletme (Pro):* bekleyen sipariş/rezervasyonlar, durum değiştir, çalışma saatleri, menü ürünü ekle/güncelle/kapat, toplu fiyat, menü analizi, harici menü aktarımı, QR istatistikleri.
+  - *Yönetim (ERP):* işletme doğrulama, kategori ağacı, reklam alanları, üye ve müşteri yönetimi, raporlar.
+- **Kanal bazlı yetki katmanı:** Her araç çağrısı modelden bağımsız olarak sunucuda denetlenir. QR menüdeki müşteri yalnız o işletmenin herkese açık bilgisine ve kendi siparişine erişir. Pro kullanıcısı yalnız kendi işletmelerini yönetir. Uygulama kullanıcısı yönetim aracına erişemez. Kanal, istemcinin beyanına değil API anahtarına göre belirlenir.
+- **Türkçe arama motoru:** Türkçe karakter katlama ("ç/c, ı/i, ş/s"), kelime bazlı eşleştirme, ilçe adı çözümleme, filtre/özellik eşleştirme ve gece yarısını aşan çalışma saati hesabı KEDY araçlarının içinde.
+- **Doğrulanmış kart yanıtları:** Model yalnız mekân/ürün kimliği önerir. Kartın adı, görseli, fiyatı ve mesafesi API tarafından veri tabanından doldurulur, var olmayan bir mekân gösterilemez.
+- **Bilgi tabanı:** Sistemin işleyişi `.agent/*.md` dokümanlarında tutulur; KEDY gerektiğinde ilgili dokümanı okuyarak çalışır. Yeni özellik = yeni doküman + yeni araç.
+- **Kalıcı sohbet geçmişi:** Kanal ve kullanıcı bazında günlük kayıt; QR menüde geçmiş işletme bazında ayrı tutulur (işletmeler arası bilgi sızmaz).
+- **Dışa aktarma:** Yönetim sorgularının sonucu PDF/CSV olarak indirilebilir.
+
+KEDY kullanım verisi (başlangıçtan 28.12.2026'ya):
+
+| Kanal | Sohbet | Kullanıcı mesajı | Başlangıç |
+|---|---|---|---|
+| QR menü (masadaki müşteri) | 244 | 424 | 09.08.2026 |
+| Gezgah uygulaması | 34 | 167 | 13.08.2026 |
+| Gezgah Pro (işletme) | 26 | 71 | 08.08.2026 |
+| ERP (yönetim) | 16 | 111 | 07.08.2026 |
+
+QR menüde KEDY'yi kullanan işletme sayısı: 13.
+
+---
+
+## 3. Doğrulanmış işletmelerin kullanım durumu ve işlem verileri
+
+### 3.1 Doğrulanmış işletmeler
+
+| | Sayı |
+|---|---|
+| Doğrulanmış işaretli işletme (tüm durumlar) | **257** |
+| — yayında | 190 |
+| — taslak (henüz yayına alınmamış) | 55 |
+| — kapalı | 12 |
+
+Not: Sunumdaki "255" sayısı doğrulama sayısının o tarihteki değeri olabilir; güncel sayı 257'dir.
+
+Yayındaki 190 doğrulanmış işletme için:
+
+| Gösterge | Sayı |
+|---|---|
+| Gezgah Pro hesabı tanımlı | 188 |
+| Son 90 günde Pro'ya giriş yapılan | 43 |
+| Son 30 günde Pro'ya giriş yapılan | 20 |
+| QR menüsü olan | 141 (19.946 ürün) |
+| Son 90 günde QR menüsü ziyaret edilen | 24 |
+| Son 30 günde QR menüsü ziyaret edilen | 18 |
+| Gezgah uygulamasında görüntülenen | 183 |
+| Gezgah Pro yeni sözleşmesini onaylayan | 20 |
+
+Pro giriş kaydı 15.10.2026'da başladı. O tarihten bu yana 90 farklı hesap 435 kez giriş yaptı.
+
+### 3.2 QR menü kullanımı (masadaki müşteri)
+
+Toplam (18.10.2025 – 28.12.2026): **118.533 tekil menü oturumu**, 348.035 sayfa/ürün görüntüleme, 57 işletme.
+
+| Ay | Tekil oturum | İşletme |
+|---|---|---|
+| 2025-12 | 622 | 7 |
+| 2026-01 | 5.943 | 20 |
+| 2026-02 | 6.390 | 21 |
+| 2026-03 | 7.095 | 16 |
+| 2026-04 | 10.819 | 17 |
+| 2026-05 | 11.677 | 14 |
+| 2026-06 | 13.004 | 18 |
+| 2026-07 | 12.738 | 17 |
+| 2026-08 | 6.073 | 15 |
+| 2026-09 | 7.218 | 17 |
+| 2026-10 | 8.383 | 21 |
+| 2026-11 | 10.984 | 18 |
+| 2026-12 (28 gün) | 9.307 | 18 |
+
+### 3.3 İşlem verileri
+
+| İşlem | Toplam | Ayrıntı |
+|---|---|---|
+| **QR sipariş** | 341 sipariş, 966 ürün | 06.11.2025'ten beri, 2 pilot işletme. 228 tamamlandı, 110 iptal, 3 bekliyor. Tamamlanan siparişlerin tutarı ₺123.650. |
+| **Rezervasyon** | 50 rezervasyon, 159 kişi | 06.08.2026'dan beri, 4 işletme. Kaynak: QR menü 36, Pro panel 11, uygulama 3. 32 onaylandı, 18 iptal. |
+| Rezervasyon WhatsApp bildirimi | 78 | Tamamı başarılı |
+| Garson çağırma (QR menüden) | 10 | |
+| Kampanya | 4 kampanya, 4 QR ile kullanım | Kasım 2026'da açılan yeni özellik |
+| Pro anlık bildirim | 2.381 | |
+
+Aylık QR sipariş: 2025-11: 37 · 2025-12: 54 · 2026-01: 30 · 02: 12 · 03: 52 · 04: 23 · 05: 42 · 06: 12 · 07: 11 · 08: 23 · 09: 13 · 10: 11 · 11: 16 · 12: 5.
+
+### 3.4 Gezgah uygulaması
+
+| Gösterge | Sayı |
+|---|---|
+| Kayıtlı cihaz | 270 (168 iOS, 102 Android), ilk kayıt 13.07.2026 |
+| Son 30 günde aktif cihaz | 97 |
+| Üye | 55 (son 30 günde giriş yapan 17) |
+| Arama | 2.525 (son 30 gün 203) |
+| Mekân görüntülenme (liste + detay) | 17.398 |
+| Mekân detay sayfası açılışı | 1.013 (439 farklı mekân) |
+| Yol tarifi başlatma | 56 |
+
+### 3.5 Değerlendirme (açık not)
+
+- Kullanımın ağırlığı **QR menüdedir**: ayda yaklaşık 10.000 tekil müşteri oturumu, 18–21 aktif işletme.
+- **Sipariş ve rezervasyon modülleri pilot aşamadadır**: sipariş 2, rezervasyon 4 işletmede kullanılıyor.
+- Gezgah kullanıcı uygulaması Temmuz 2026'da yayına girdi; kullanıcı tabanı yeni oluşuyor.
+- Doğrulanmış 257 işletmenin tamamı Gezgah'ta listelenir ve keşfedilir. Pro panelini düzenli kullanan işletme sayısı ise son 90 günde 43'tür.
+
+---
+
+## 4. Kuruluş tarihi farkı
+
+Bu madde için kayıt bilgisi gerekiyor; sistemde resmî kuruluş tarihi yok. Sistemdeki ilk izler:
+- İlk mekân kaydı: 27.08.2023
+- İlk QR menü ziyareti: 18.10.2025
+- İlk QR sipariş: 06.11.2025
+
+Başvuru formu ve sunumda **aynı tarih** yazılmalı. Tarih kaynağı olarak vergi levhasındaki işe başlama tarihi (veya şirketleşme varsa ticaret sicil tescil tarihi) kullanılmalı.
