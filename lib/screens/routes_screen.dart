@@ -20,7 +20,6 @@ import '../widgets/rota_instagram_share.dart';
 import 'detail_screen.dart';
 import 'login_screen.dart';
 import 'member_profile_screen.dart';
-import 'plus_screen.dart';
 import 'route_map_screen.dart';
 
 /// "Gezi Rotalarım" ekranını açar (UYELIK_PLUS.md §6).
@@ -38,18 +37,22 @@ Future<void> openDiscoverRoutes(BuildContext context) {
   ).push(MaterialPageRoute(builder: (_) => const DiscoverRoutesScreen()));
 }
 
-/// Ortak Plus/giriş hata yönlendirmesi: giriş gerekiyorsa login, aksi halde
-/// paywall açar. Kullanıcı Plus olduysa true döner (çağıran yenilesin).
+/// Giriş gerektiren rota işlemlerinde ortak yönlendirme: giriş gerekiyorsa
+/// login açar; giriş yapıldıysa true döner (çağıran yeniden denesin).
+/// Gezi rotaları artık Plus istemiyor; paywall açılmaz, başka bir neden
+/// gelirse yalnız mesaj gösterilir.
 Future<bool> _handlePlus(BuildContext context, PlusRequiredException e) async {
   if (e.girisGerekli) {
     final ok = await openLogin(context);
     return ok == true && AuthService.instance.isLoggedIn;
   }
-  final ok = await openPlus(context);
-  return ok == true && (AuthService.instance.user.value?.isPlus ?? false);
+  ScaffoldMessenger.maybeOf(
+    context,
+  )?.showSnackBar(SnackBar(content: Text(e.message)));
+  return false;
 }
 
-/// Üyenin gezi rotaları listesi. Okuma serbest; oluşturma Plus ister.
+/// Üyenin gezi rotaları listesi. Okuma serbest; oluşturma giriş ister.
 class RoutesScreen extends StatefulWidget {
   const RoutesScreen({super.key});
 
@@ -813,7 +816,7 @@ class _RouteDetailScreenState extends State<RouteDetailScreen> {
           ),
         ],
       ),
-      // Durak ekleme yalnız rota sahibine (UYELIK_PLUS.md §6 — Plus yazma).
+      // Durak ekleme yalnız rota sahibine.
       floatingActionButton: (!_loading && r != null && r.benim)
           ? FloatingActionButton.extended(
               onPressed: _addStop,
@@ -4165,26 +4168,25 @@ class _DiscoverRoutesScreenState extends State<DiscoverRoutesScreen>
           ),
         ],
       ),
-      // Plus üyelere: sağ altta rota oluşturma butonu.
-      floatingActionButton: ValueListenableBuilder<AppUser?>(
-        valueListenable: AuthService.instance.user,
-        builder: (_, user, __) {
-          if (!(user?.isPlus ?? false)) return const SizedBox.shrink();
-          return FloatingActionButton(
-            onPressed: _createRoute,
-            backgroundColor: AppColors.primary,
-            foregroundColor: Colors.white,
-            shape: const CircleBorder(),
-            tooltip: 'Yeni Rota',
-            child: const Icon(Icons.add),
-          );
-        },
+      // Herkese: sağ altta rota oluşturma butonu (giriş yoksa önce giriş).
+      floatingActionButton: FloatingActionButton(
+        onPressed: _createRoute,
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        shape: const CircleBorder(),
+        tooltip: 'Yeni Rota',
+        child: const Icon(Icons.add),
       ),
     );
   }
 
-  /// Yeni rota oluştur (Plus) → oluşunca detayını aç.
+  /// Yeni rota oluştur → oluşunca detayını aç. Giriş yoksa önce giriş ekranı.
   Future<void> _createRoute() async {
+    if (!AuthService.instance.isLoggedIn) {
+      final ok = await openLogin(context);
+      if (ok != true || !mounted || !AuthService.instance.isLoggedIn) return;
+    }
+    if (!mounted) return;
     final data = await _showRouteForm(context);
     if (data == null || !mounted) return;
     try {

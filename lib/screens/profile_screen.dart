@@ -40,11 +40,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   // yedek; içerik uygulamaya gömülüdür (bkz. data/legal_texts.dart).
   static const List<String> _legalDocs = [
     'Kullanıcı Sözleşmesi',
-    'Gizlilik Politikası',
-    'KVKK Aydınlatma Metni',
-    'Çerez Politikası',
-    'İade ve Cayma Hakkı Sözleşmesi',
-    'Açık Rıza Metni',
+    'Gizlilik ve Kişisel Veriler Aydınlatma Metni',
+    'Açık Rıza Beyanları',
+    'Ticari Elektronik İleti İzni',
   ];
 
   /// Sunucudan gelen sözleşme listesi (SOZLESMELER.md); boşsa yedek kullanılır.
@@ -232,16 +230,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   IconData _docIcon(String name) {
     switch (name) {
-      case 'Gizlilik Politikası':
+      case 'Gizlilik ve Kişisel Veriler Aydınlatma Metni':
         return Icons.shield_outlined;
-      case 'KVKK Aydınlatma Metni':
-        return Icons.lock_outline;
-      case 'Çerez Politikası':
-        return Icons.cookie_outlined;
-      case 'İade ve Cayma Hakkı Sözleşmesi':
-        return Icons.receipt_long_outlined;
-      case 'Açık Rıza Metni':
+      case 'Açık Rıza Beyanları':
         return Icons.how_to_reg_outlined;
+      case 'Ticari Elektronik İleti İzni':
+        return Icons.campaign_outlined;
       default:
         return Icons.description_outlined;
     }
@@ -251,16 +245,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     switch (name) {
       case 'Kullanıcı Sözleşmesi':
         return 'Hizmet kullanım koşulları';
-      case 'Gizlilik Politikası':
-        return 'Verilerinin korunması';
-      case 'KVKK Aydınlatma Metni':
-        return 'Kişisel veri politikası';
-      case 'Çerez Politikası':
-        return 'Çerez ve benzeri teknolojiler';
-      case 'İade ve Cayma Hakkı Sözleşmesi':
-        return 'Abonelik iade koşulları';
-      case 'Açık Rıza Metni':
-        return 'Onay ve izin beyanları';
+      case 'Gizlilik ve Kişisel Veriler Aydınlatma Metni':
+        return 'Verilerin, çerezler ve hakların';
+      case 'Açık Rıza Beyanları':
+        return 'Konum ve öneri rızaları';
+      case 'Ticari Elektronik İleti İzni':
+        return 'Kampanya ve tanıtım iletileri';
       default:
         return '';
     }

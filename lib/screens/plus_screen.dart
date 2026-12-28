@@ -45,7 +45,7 @@ Future<bool?> openPlus(BuildContext context) {
   );
 }
 
-/// Gezgah Plus paywall — özellikleri (avatar / gezi rotaları / Kedy) tanıtır,
+/// Gezgah Plus paywall — özellikleri (avatar / Kedy) tanıtır,
 /// yıllık ₺199.99 aboneliği `in_app_purchase` ile satar ve makbuzu
 /// `POST /uye/plus/dogrula` ile backend'e doğrulatır (UYELIK_PLUS.md §4).
 class PlusScreen extends StatefulWidget {
@@ -392,8 +392,7 @@ class _PlusScreenState extends State<PlusScreen> {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Artık avatar yükleyebilir, gezi rotaları oluşturabilir ve '
-              'Kedy ile sohbet edebilirsin.',
+              'Artık avatar yükleyebilir ve Kedy ile sohbet edebilirsin.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13.5, color: AppColors.muted),
             ),
@@ -659,11 +658,7 @@ class _PlusScreenState extends State<PlusScreen> {
         'Avatar Yükle',
         'Profiline kişisel bir fotoğraf ekle.',
       ),
-      (
-        Icons.route,
-        'Gezi Rotaları',
-        'Sıralı mekan listeleri oluştur, her durağa notunu ekle.',
-      ),
+      // Gezi Rotaları artık herkese açık (Plus özelliği değil).
       (
         Icons.auto_awesome,
         'Kedy Yapay Zeka',
@@ -888,8 +883,9 @@ class _PlusScreenState extends State<PlusScreen> {
         GestureDetector(
           onTap: () => showLegalSheet(
             context,
-            'Gizlilik Politikası',
-            slug: 'gizlilik-politikasi',
+            // Gizlilik Politikası artık birleşik aydınlatma metninde.
+            'Gizlilik ve Kişisel Veriler Aydınlatma Metni',
+            slug: 'aydinlatma-metni',
           ),
           child: const Text('Gizlilik Politikası', style: linkStyle),
         ),

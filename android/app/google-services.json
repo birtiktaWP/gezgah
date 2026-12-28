@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "530160104487",
+    "project_id": "gezgah-mobile-app",
+    "storage_bucket": "gezgah-mobile-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:530160104487:android:9ddde7cf7ad34b6fcd4a02",
+        "android_client_info": {
+          "package_name": "com.gezgah.gezgah"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCipHPrY1X9mjTtkoDYmu4VVGCdbKoTA98"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

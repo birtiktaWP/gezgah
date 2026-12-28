@@ -6,6 +6,7 @@ import '../data/location_service.dart';
 import '../data/mock_data.dart';
 import '../data/models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/notification_permission_card.dart';
 import '../widgets/app_icons.dart';
 import '../widgets/common.dart';
 import '../widgets/place_cards.dart';
@@ -232,6 +233,8 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         _heroWithSearch(),
         const SizedBox(height: 14),
+        // Bildirim izni yoksa sürekli görünen kart (izin verilince kaybolur).
+        const NotificationPermissionCard(),
         _shortcuts(), // Tümü (home_page_settings → tumu)
         _categorySection(), // Öne çıkan kategoriler (boşsa hiç gösterilmez)
         const SizedBox(height: 22),

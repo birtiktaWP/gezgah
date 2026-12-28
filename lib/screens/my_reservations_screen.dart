@@ -227,6 +227,80 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
     }
   }
 
+  /// Listeden kaldır. Aktif rezervasyonu sunucu önce iptal eder ve işletmeye
+  /// WhatsApp'tan bildirir (REZERVASYON_SIL_WHATSAPP.md).
+  Future<void> _delete(Rezervasyonum r) async {
+    final neden = TextEditingController();
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Rezervasyon silinsin mi?'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${r.mekan.ad}'
+              '${r.tarih != null ? ' · ${TrTarih.uzun(r.tarih!)}' : ''}',
+            ),
+            const SizedBox(height: 10),
+            Text(
+              r.aktif
+                  ? 'Rezervasyon iptal edilip listenden kaldırılır. '
+                        'İşletmeye bilgi verilir.'
+                  : 'Rezervasyon listenden kaldırılır.',
+              style: const TextStyle(fontSize: 13, color: AppColors.muted),
+            ),
+            if (r.aktif) ...[
+              const SizedBox(height: 8),
+              TextField(
+                controller: neden,
+                maxLength: 200,
+                decoration: const InputDecoration(
+                  hintText: 'İptal nedeni (opsiyonel)',
+                ),
+              ),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Vazgeç'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.closing),
+            child: const Text('Sil'),
+          ),
+        ],
+      ),
+    );
+    final reason = neden.text;
+    neden.dispose();
+    if (ok != true || !mounted) return;
+    try {
+      await UyeAktiviteRepository.instance.rezervasyonSil(
+        r.id,
+        neden: r.aktif ? reason : null,
+      );
+      if (!mounted) return;
+      setState(() {
+        for (final t in _tabs) {
+          t.items.removeWhere((x) => x.id == r.id);
+        }
+      });
+      _snack('Rezervasyon silindi');
+      await _reloadAll();
+    } on UyeAktiviteHazirDegil {
+      _snack('Silme yakında açılacak.');
+    } on AuthException catch (e) {
+      _snack(e.message);
+    } catch (_) {
+      _snack('Rezervasyon silinemedi. Tekrar dene.');
+    }
+  }
+
   Future<void> _edit(Rezervasyonum r) async {
     final updated = await showModalBottomSheet<bool>(
       context: context,
@@ -267,6 +341,8 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
         _edit(r);
       case 'iptal':
         _cancel(r);
+      case 'sil':
+        _delete(r);
     }
   }
 
@@ -776,6 +852,23 @@ class _ReservationDetailSheet extends StatelessWidget {
                         ),
                       ),
                   ],
+                ),
+              ],
+              if (r.silinebilir) ...[
+                const SizedBox(height: 6),
+                Center(
+                  child: TextButton.icon(
+                    onPressed: () => Navigator.pop(context, 'sil'),
+                    icon: const Icon(Icons.delete_outline, size: 19),
+                    label: const Text('Rezervasyonu sil'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.closing,
+                      textStyle: const TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ],

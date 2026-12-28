@@ -12,6 +12,10 @@ import 'models.dart';
 /// - `GET    /uye/rezervasyonlar?durum=`       yaklaşan | gecmis
 /// - `PATCH  /uye/rezervasyonlar/{id}`         tarih / kişi / not değiştir
 /// - `POST   /uye/rezervasyonlar/{id}/iptal`   iptal et
+/// - `DELETE /uye/rezervasyonlar/{id}`         listeden sil (aktifse iptal)
+///
+/// Değişiklik, iptal ve silmede işletmeye WhatsApp bildirimi sunucudan gider
+/// (REZERVASYON_SIL_WHATSAPP.md).
 ///
 /// Hepsi üye token'ı ister. Uç henüz yayında değilse (404)
 /// [UyeAktiviteHazirDegil] fırlatılır; ekran "yakında" bilgisi gösterir.
@@ -82,6 +86,19 @@ class UyeAktiviteRepository {
     return data is Map<String, dynamic> ? Rezervasyonum.fromJson(data) : null;
   }
 
+  /// `DELETE /uye/rezervasyonlar/{id}` — rezervasyonu üyenin listesinden
+  /// kaldırır. Aktif (beklemede/onaylı) rezervasyonu sunucu önce iptal eder
+  /// ve işletmeye bildirir (REZERVASYON_SIL_WHATSAPP.md).
+  Future<void> rezervasyonSil(int id, {String? neden}) => _send(
+    () async => _dio.delete(
+      '/uye/rezervasyonlar/$id',
+      data: {
+        if (neden != null && neden.trim().isNotEmpty) 'neden': neden.trim(),
+      },
+      options: await _auth(),
+    ),
+  );
+
   Future<void> rezervasyonIptal(int id, {String? neden}) => _send(
     () async => _dio.post(
       '/uye/rezervasyonlar/$id/iptal',
@@ -123,7 +140,10 @@ class UyeAktiviteRepository {
     try {
       final res = await run();
       final body = res.data;
-      if (res.statusCode == 404 && _msg(body)?.contains('Kaynak') == true) {
+      // 404 "Kaynak bulunamadı" ya da 405 (yol var, yöntem yok) → uç henüz
+      // yayında değil.
+      if ((res.statusCode == 404 && _msg(body)?.contains('Kaynak') == true) ||
+          res.statusCode == 405) {
         throw const UyeAktiviteHazirDegil();
       }
       if (body is! Map || body['success'] != true) {
@@ -336,7 +356,13 @@ class Rezervasyonum {
   final DateTime? olusturma;
   final bool iptalEdilebilir;
   final bool duzenlenebilir;
+
+  /// `silinebilir` — üye listesinden kaldırabilir mi (sunucu söylemezse evet).
+  final bool silinebilir;
   final AktiviteMekan mekan;
+
+  /// Beklemede / onaylı: silinirse önce iptal edilir, işletmeye bildirilir.
+  bool get aktif => durum == RezDurum.beklemede || durum == RezDurum.onaylandi;
 
   const Rezervasyonum({
     required this.id,
@@ -352,6 +378,7 @@ class Rezervasyonum {
     this.olusturma,
     this.iptalEdilebilir = false,
     this.duzenlenebilir = false,
+    this.silinebilir = true,
     required this.mekan,
   });
 
@@ -380,6 +407,7 @@ class Rezervasyonum {
       // Sunucu söylemezse: aktif ve tarihi gelmemişse yönetilebilir.
       iptalEdilebilir: j['iptal_edilebilir'] as bool? ?? (aktif && ileride),
       duzenlenebilir: j['duzenlenebilir'] as bool? ?? (aktif && ileride),
+      silinebilir: j['silinebilir'] as bool? ?? true,
       mekan: AktiviteMekan.fromJson(
         (j['mekan'] as Map?)?.cast<String, dynamic>() ?? const {},
       ),

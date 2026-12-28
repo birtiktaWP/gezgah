@@ -37,6 +37,10 @@ class PushService {
 
   static const String _kAskedKey = 'push_permission_asked';
 
+  /// Bildirim izni var mı? Ana sayfadaki "Bildirimlere izin ver" kartı bunu
+  /// dinler. SDK yoksa (web/masaüstü/hata) `true` sayılır → kart gösterilmez.
+  final ValueNotifier<bool> izinVar = ValueNotifier<bool>(true);
+
   bool _ready = false;
   String? _boundUserId; // OneSignal'e bağlı üye id'si (external_id)
 
@@ -57,7 +61,10 @@ class PushService {
       );
       OneSignal.initialize(appId);
       OneSignal.Notifications.addClickListener(_onClick);
+      // İzin değişince (istem penceresi / cihaz ayarları) kart güncellensin.
+      OneSignal.Notifications.addPermissionObserver((v) => izinVar.value = v);
       _ready = true;
+      izinVar.value = OneSignal.Notifications.permission;
     } catch (e) {
       debugPrint('OneSignal başlatılamadı: $e');
       return;
@@ -97,6 +104,29 @@ class PushService {
       await prefs.setBool(_kAskedKey, true);
       // fallbackToSettings: false → reddedilirse ayarlara yönlendirme yok.
       await OneSignal.Notifications.requestPermission(false);
+    } catch (e) {
+      debugPrint('Bildirim izni istenemedi: $e');
+    }
+  }
+
+  /// İzni yeniden okur (uygulama ön plana dönünce; kullanıcı cihaz
+  /// ayarlarından açmış olabilir).
+  void izniYenile() {
+    if (!_ready) return;
+    try {
+      izinVar.value = OneSignal.Notifications.permission;
+    } catch (_) {}
+  }
+
+  /// Ana sayfadaki karttan: izni ister. Daha önce reddedildiyse (sistem
+  /// penceresi bir daha açılmıyorsa) OneSignal cihaz ayarlarına yönlendirir.
+  Future<void> izinIste() async {
+    if (!_ready) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_kAskedKey, true);
+      final ok = await OneSignal.Notifications.requestPermission(true);
+      izinVar.value = ok || OneSignal.Notifications.permission;
     } catch (e) {
       debugPrint('Bildirim izni istenemedi: $e');
     }

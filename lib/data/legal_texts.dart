@@ -62,957 +62,394 @@ class LegalInfo {
   static const String kvkkEposta = 'info@gezgah.com';
 }
 
-/// Onay ekranında (ilk giriş) kullanıcıya sunulan sözleşme başlıkları.
-/// Sıra, onay sheet'indeki gösterim sırasıdır.
+/// Onay penceresinde (ilk giriş / sürüm değişikliği) sunulan zorunlu metinler.
+/// Sıra, penceredeki gösterim sırasıdır (yeni-sozlesmeler.txt, 16.12.2026).
 const List<String> kOnayGerekenSozlesmeler = [
-  'KVKK Aydınlatma Metni',
-  'Gizlilik Politikası',
-  'Çerez Politikası',
-  'İade ve Cayma Hakkı Sözleşmesi',
   'Kullanıcı Sözleşmesi',
+  'Gizlilik ve Kişisel Veriler Aydınlatma Metni',
 ];
 
 /// Başlık → bölümler eşlemesi. Anahtar, Sözleşmeler listesindeki başlıkla aynı.
+/// Kaynak: yeni-sozlesmeler.txt (16.12.2026). Eski 6 metnin (KVKK Aydınlatma,
+/// Gizlilik, Çerez, İade ve Cayma, Açık Rıza Metni) yerini alır.
 const Map<String, List<LegalSection>> kLegalTexts = {
-  'Açık Rıza Metni': [
-    LegalSection(
-      heading: '1. Genel açıklama',
-      paragraphs: [
-        'Bu Açık Rıza Metni, Gezgah tarafından sunulan bazı opsiyonel veya '
-            'kullanıcı tercihine bağlı özellikler kapsamında kişisel '
-            'verilerinizin işlenmesine ve/veya aktarılmasına ilişkin açık rıza '
-            'beyanlarını içerir. Açık rıza vermek zorunda değilsiniz. Açık rıza '
-            'vermemeniz, ilgili opsiyonel özelliğin kullanılamamasına veya '
-            'sınırlı çalışmasına yol açabilir; ancak temel uygulama '
-            'kullanımınız mümkün olduğu ölçüde devam eder.',
-        'Açık rızanızı dilediğiniz zaman uygulama içi ayarlardan veya Gezgah '
-            'ile iletişime geçerek geri alabilirsiniz. Rızanın geri alınması, '
-            'geri alma tarihinden önce rızaya dayanılarak yapılan işlemleri '
-            'hukuka aykırı hale getirmez.',
-        '**Uygulama notu:** Açık rıza kutuları önceden işaretli olmamalı; KVKK '
-            'Aydınlatma Metni ile aynı kutuda sunulmamalı; her rıza konusu ayrı '
-            've anlaşılır şekilde gösterilmelidir.',
-      ],
-    ),
-    LegalSection(
-      heading: '2. Konum tabanlı keşif açık rızası',
-      paragraphs: [
-        'Yakınımdaki mekanları, etkinlikleri, park/mesire alanlarını ve '
-            'plajları görebilmem; bana uzaklık bilgisi sunulması; harita ve yol '
-            'tarifi deneyiminin kişiselleştirilmesi amacıyla konum verilerimin '
-            'Gezgah tarafından işlenmesine açık rıza veriyorum.',
-        'Bu izni cihaz ayarlarımdan veya uygulama ayarlarından her zaman '
-            'kapatabileceğimi biliyorum.',
-      ],
-    ),
-    LegalSection(
-      heading: '3. Kedy yapay zeka açık rızası',
-      paragraphs: [
-        'Kedy yapay zeka asistanına yazdığım veya söylediğim sorguların, mekan '
-            'önerisi ve sohbet deneyimi sunulması, hizmet kalitesinin '
-            'iyileştirilmesi, güvenlik kontrolleri ve ürün geliştirme '
-            'amaçlarıyla Gezgah tarafından işlenmesine açık rıza veriyorum.',
-        'Kedy altyapısında üçüncü taraf yapay zeka veya bulut hizmet '
-            'sağlayıcıları kullanılabileceğini; yurt dışı aktarım söz konusuysa '
-            'bunun ayrıca bilgilendirme ve hukuki şartlara tabi olduğunu '
-            'biliyorum. Kedy\u2019ye özel nitelikli kişisel veri, gizli bilgi, '
-            'ödeme bilgisi, şifre veya üçüncü kişilere ait kişisel veri '
-            'yazmamam gerektiğini kabul ediyorum.',
-      ],
-    ),
-    LegalSection(
-      heading: '4. Pazarlama ve kişiselleştirilmiş öneri açık rızası',
-      paragraphs: [
-        'Gezgah\u2019ın kullanım tercihlerim, favorilerim, arama geçmişim, '
-            'mekan/etkinlik görüntüleme davranışım ve konum tercihlerim '
-            'doğrultusunda bana kampanya, sponsorlu mekan, etkinlik, fırsat, '
-            'öneri ve reklam içerikleri sunabilmesi amacıyla kişisel '
-            'verilerimin işlenmesine açık rıza veriyorum.',
-        'Bu rıza ticari elektronik ileti onayından ayrıdır. Ticari bildirim '
-            'almak istemiyorsam bildirim ve ticari ileti izinlerimi ayrıca '
-            'kapatabileceğimi biliyorum.',
-      ],
-    ),
-    LegalSection(
-      heading:
-          '5. Değerlendirme ve puanların yayınlanmasına ilişkin rıza/bilgilendirme',
-      paragraphs: [
-        'Uygulama üzerinden yaptığım değerlendirme ve puanların ilgili '
-            'işletmeye Gezgah Pro üzerinden gösterilebileceğini biliyorum. '
-            'Gezgah\u2019ın ileride değerlendirme sistemini kullanıcı '
-            'uygulamasında aktif etmesi halinde, değerlendirmelerimin kullanıcı '
-            'adım, rumuzum veya anonimleştirilmiş bilgilerle yayınlanabileceği '
-            'konusunda ayrıca bilgilendirileceğimi; yayına alınan '
-            'değerlendirmem için kaldırma/düzeltme talebinde bulunabileceğimi '
-            'kabul ediyorum.',
-      ],
-    ),
-    LegalSection(
-      heading: '6. Yurt dışı aktarım rızası - gerekiyorsa kullanılacak ayrı metin',
-      paragraphs: [
-        '**Kritik not:** Bu bölüm yalnızca teknik altyapıda yurt dışına veri '
-            'aktarımı varsa ve KVKK kapsamında uygun aktarım mekanizmaları '
-            'dışında açık rızaya başvurulması gerekiyorsa kullanılmalıdır. '
-            'Gerekmiyorsa uygulama ekranına eklenmemelidir.',
-        'Gezgah\u2019ın kullandığı [bulut/barındırma/yapay '
-            'zeka/analitik/bildirim/harita] hizmet sağlayıcılarının yurt '
-            'dışında bulunması veya sunucularının yurt dışında yer alması '
-            'nedeniyle, ilgili kişisel verilerimin hizmetin sunulması, '
-            'güvenlik, analitik, yapay zeka çıktısı üretimi ve teknik altyapı '
-            'amaçlarıyla yurt dışındaki hizmet sağlayıcılara aktarılmasına açık '
-            'rıza veriyorum.',
-      ],
-    ),
-    LegalSection(
-      heading: '7. Önerilen uygulama içi onay kutuları',
-      paragraphs: [
-        'Bu bölüm PDF\u2019de tablo olarak sunulduğu için talebiniz '
-            'doğrultusunda çıkarılmıştır.',
-      ],
-    ),
-  ],
-  'Gizlilik Politikası': [
-    LegalSection(
-      heading: '1. Genel yaklaşım',
-      paragraphs: [
-        'Gezgah, kullanıcıların kişisel verilerinin güvenliğine ve gizliliğine '
-            'önem verir. Bu Gizlilik Politikası, Gezgah uygulamasını '
-            'kullanırken hangi bilgilerin toplanabileceğini, bu bilgilerin '
-            'hangi amaçlarla kullanılabileceğini, kimlerle paylaşılabileceğini '
-            've kullanıcıların tercihlerini nasıl yönetebileceğini açıklar.',
-        'Bu politika, KVKK Aydınlatma Metni\u2019nin yerine geçmez. KVKK '
-            'kapsamındaki ayrıntılı veri işleme bilgileri için ayrıca '
-            '\u201cGezgah KVKK Aydınlatma Metni\u201d incelenmelidir.',
-        '**Veri sorumlusu:** Ömer Çelik\n'
-            '**Vergi numarası:** 2390997498\n'
-            '**Adres:** Vi\u015fnezade Mah. S\u00fcleyman Seba Cad. No: 79 \u0130\u00e7 Kap\u0131 No: 1 Akaretler, Be\u015fikta\u015f - \u0130stanbul\n'
-            '**Destek e-postası:** destek@gezgah.com\n'
-            '**KVKK başvuru e-postası:** info@gezgah.com',
-      ],
-    ),
-    LegalSection(
-      heading: '2. Toplanan bilgiler',
-      paragraphs: [
-        'Gezgah; hesap oluşturma, mekan keşfi, yemek/mekan araması, sesli '
-            'arama, favori ekleme, bildirim alma, değerlendirme yapma, '
-            'rezervasyon talebi oluşturma, depozito/ön ödeme yapma, Kedy yapay '
-            'zeka asistanını kullanma ve destek talebi gönderme süreçlerinde '
-            'çeşitli bilgiler toplayabilir.',
-      ],
-    ),
-    LegalSection(
-      heading: '3. Bilgilerin kullanım amaçları',
-      paragraphs: [
-        '• Hesabın oluşturulması ve yönetilmesi.',
-        '• Mekan, menü, etkinlik, park, mesire alanı ve plaj keşif '
-            'özelliklerinin sunulması.',
-        '• Arama, sesli arama, filtreleme, favoriler ve kişiselleştirilmiş '
-            'öneri deneyiminin sağlanması.',
-        '• Konum tabanlı yakınlık, harita ve yol tarifi özelliklerinin '
-            'çalıştırılması.',
-        '• Kedy yapay zeka asistanı ile mekan önerisi ve sohbet deneyimi '
-            'sunulması.',
-        '• Rezervasyon taleplerinin işletmelere iletilmesi; onay, ret, iptal ve '
-            'iletişim süreçlerinin yürütülmesi.',
-        '• Depozito/ön ödeme, işlem ücreti, iade ve muhasebe süreçlerinin '
-            'yürütülmesi.',
-        '• Kullanıcı destek taleplerinin cevaplanması, hata giderme ve hizmet '
-            'kalitesinin artırılması.',
-        '• Güvenlik, dolandırıcılık, spam ve kötüye kullanımın önlenmesi.',
-        '• Kullanıcı onayları doğrultusunda kampanya, etkinlik, sponsorlu '
-            'içerik ve pazarlama bildirimlerinin gönderilmesi.',
-      ],
-    ),
-    LegalSection(
-      heading: '4. Konum verisi',
-      paragraphs: [
-        'Konum verisi; kullanıcının yakınındaki mekanları, parkları, plajları '
-            've etkinlikleri göstermek; kullanıcıya uzaklık bilgisi sunmak; '
-            'harita ve yol tarifi deneyimini iyileştirmek için kullanılabilir. '
-            'Kullanıcı cihaz ayarlarından konum iznini kapatabilir. Konum izni '
-            'kapalı olduğunda bazı özellikler sınırlı çalışabilir; ancak '
-            'kullanıcı genel mekan arama ve kategori görüntüleme gibi temel '
-            'özelliklerden yararlanabilir.',
-      ],
-    ),
-    LegalSection(
-      heading: '5. Mikrofon erişimi',
-      paragraphs: [
-        'Mikrofon erişimi yalnızca kullanıcı sesli arama özelliğini '
-            'başlattığında kullanılır. Gezgah mikrofon erişimini arka planda '
-            'sürekli dinleme amacıyla kullanmaz. Sesli komutlar arama sorgusuna '
-            'dönüştürülerek mekan veya yemek araması için işlenebilir. Kullanıcı '
-            'cihaz ayarlarından mikrofon iznini kapatabilir.',
-      ],
-    ),
-    LegalSection(
-      heading: '6. Bildirimler ve reklam tercihleri',
-      paragraphs: [
-        'Gezgah kullanıcıya rezervasyon durumu, güvenlik bildirimi, sistem '
-            'duyurusu, favori/etkinlik hatırlatması, kampanya, sponsorlu mekan '
-            'veya reklam bildirimi gönderebilir. Ticari nitelikli bildirimler '
-            'kullanıcının onayına ve tercih ayarlarına tabidir. Kullanıcı '
-            'uygulama ayarlarından veya cihaz ayarlarından bildirim izinlerini '
-            'değiştirebilir.',
-      ],
-    ),
-    LegalSection(
-      heading: '7. Kedy yapay zeka verileri',
-      paragraphs: [
-        'Kedy\u2019ye yazılan veya söylenen sorgular; mekan önerisi üretmek, '
-            'sohbet deneyimini sağlamak, kaliteyi artırmak, güvenlik kontrolleri '
-            'yapmak ve ürün geliştirmek amacıyla işlenebilir. Kullanıcı '
-            'Kedy\u2019ye özel nitelikli kişisel veri, sağlık verisi, finansal '
-            'bilgi, şifre, kimlik görüntüsü, başkasına ait kişisel veri veya '
-            'gizli bilgi yazmamalıdır.',
-        'Kedy altyapısında üçüncü taraf yapay zeka veya bulut hizmetleri '
-            'kullanılabilir. Böyle bir kullanım varsa ilgili sağlayıcılar, veri '
-            'aktarım modeli ve yurt dışı aktarım durumu KVKK Aydınlatma '
-            'Metni\u2019nde ayrıca belirtilmelidir.',
-      ],
-    ),
-    LegalSection(
-      heading: '8. İşletmelerle bilgi paylaşımı',
-      paragraphs: [
-        'Kullanıcı rezervasyon talebi oluşturduğunda; talebin yürütülmesi için '
-            'ad, soyad, telefon, rezervasyon tarihi/saati, kişi sayısı, talep '
-            'notu ve rezervasyon durumu gibi bilgiler ilgili işletme sahibine '
-            'veya işletmenin yetkili hesabına iletilebilir.',
-        'İşletme rezervasyonu teyit etmek, kullanıcıyla iletişime geçmek, '
-            'değişiklik bildirmek veya operasyonel hazırlık yapmak için '
-            'kullanıcıyla iletişime geçebilir.',
-      ],
-    ),
-    LegalSection(
-      heading: '9. Üçüncü taraf hizmet sağlayıcıları',
-      paragraphs: [
-        'Gezgah; barındırma, sunucu, veri tabanı, e-posta, SMS, push bildirim, '
-            'harita, analitik, hata izleme, ödeme kuruluşu, müşteri destek '
-            'yazılımı, güvenlik ve yapay zeka altyapısı gibi hizmetler için '
-            'üçüncü taraf sağlayıcılarla çalışabilir. Bu sağlayıcılar kişisel '
-            'verileri yalnızca Gezgah\u2019ın talimatları, sözleşme hükümleri ve '
-            'hukuki gereklilikler çerçevesinde işleyebilir.',
-      ],
-    ),
-    LegalSection(
-      heading: '10. Ödeme güvenliği',
-      paragraphs: [
-        'Depozito veya ön ödeme işlemlerinde kart bilgileri Gezgah\u2019ın '
-            'anlaşmalı ödeme kuruluşu tarafından güvenli ödeme altyapısı '
-            'üzerinden işlenir. Gezgah kart numarası, CVV veya benzeri hassas '
-            'ödeme bilgilerini doğrudan saklamamalıdır. Gezgah ödeme işlem '
-            'referansı, tutar, işlem durumu, iade bilgisi ve muhasebe '
-            'kayıtlarını saklayabilir.',
-      ],
-    ),
-    LegalSection(
-      heading: '11. Güvenlik',
-      paragraphs: [
-        'Gezgah, kişisel verileri yetkisiz erişim, kayıp, kötüye kullanım, '
-            'değiştirme veya ifşaya karşı korumak için makul teknik ve idari '
-            'tedbirleri alır. Hiçbir dijital sistem mutlak güvenlik garantisi '
-            'veremez; bu nedenle kullanıcıların güçlü şifre kullanması, hesap '
-            'bilgilerini paylaşmaması ve şüpheli işlemleri Gezgah\u2019a '
-            'bildirmesi önemlidir.',
-      ],
-    ),
-    LegalSection(
-      heading: '12. Çocukların gizliliği',
-      paragraphs: [
-        'Gezgah genel kullanıcı kitlesine yönelik bir keşif platformudur. 18 '
-            'yaşından küçük kullanıcıların uygulamayı veli veya yasal temsilci '
-            'gözetiminde kullanması gerekir. Gezgah bilerek ve isteyerek '
-            'çocuklardan ödeme veya rezervasyon işlemi kabul etmeyi hedeflemez. '
-            'Çocuğa ait verinin veli izni olmadan işlendiği düşünülüyorsa Gezgah '
-            'ile iletişime geçilebilir.',
-      ],
-    ),
-    LegalSection(
-      heading: '13. Politika değişiklikleri',
-      paragraphs: [
-        'Gezgah, bu Gizlilik Politikası\u2019nı uygulama özellikleri, veri '
-            'işleme faaliyetleri, mevzuat veya üçüncü taraf sağlayıcı '
-            'değişiklikleri nedeniyle güncelleyebilir. Önemli değişiklikler '
-            'uygulama içinden veya uygun iletişim kanallarıyla duyurulur.',
-      ],
-    ),
-  ],
   'Kullanıcı Sözleşmesi': [
+    LegalSection(
+      paragraphs: [
+        '**Sürüm:** kullanici-v2 · **Yürürlük:** 16.12.2026',
+      ],
+    ),
     LegalSection(
       heading: '1. Taraflar ve kabul',
       paragraphs: [
-        'İşbu Kullanıcı Sözleşmesi (\u201cSözleşme\u201d), **Ömer Çelik** '
-            '(\u201cGezgah\u201d, \u201cbiz\u201d) ile '
-            'Gezgah mobil uygulamasını, web sitesini ve '
-            'bunlara bağlı hizmetleri kullanan gerçek kişiler '
-            '(\u201cKullanıcı\u201d, \u201csiz\u201d) arasında düzenlenmiştir. '
-            'Kullanıcı; uygulamaya üye olarak, uygulamayı kullanarak, '
-            'rezervasyon talebi oluşturarak veya Gezgah hizmetlerinden '
-            'yararlanarak bu Sözleşme hükümlerini kabul eder.',
-        'Kullanıcı 18 yaşından küçükse uygulamayı veli veya yasal '
-            'temsilcisinin gözetimi ve onayıyla kullanmalıdır. Rezervasyon, '
-            'depozito, ödeme veya hukuki işlem doğuran işlemler yalnızca fiil '
-            'ehliyetine sahip kullanıcılar tarafından yapılmalıdır.',
-        '**Hizmet sağlayıcı:** Ömer Çelik\n'
-            '**Vergi numarası:** 2390997498\n'
-            '**Adres:** Vi\u015fnezade Mah. S\u00fcleyman Seba Cad. No: 79 \u0130\u00e7 Kap\u0131 No: 1 Akaretler, Be\u015fikta\u015f - \u0130stanbul\n'
-            '**Destek e-postası:** destek@gezgah.com',
+        'İşbu Kullanıcı Sözleşmesi ("Sözleşme"), Ömer Çelik ("Gezgah", "biz") ile Gezgah mobil uygulamasını, gezgah.com web sitesini, QR menü sayfalarını ve bunlara bağlı hizmetleri ("Platform") kullanan gerçek kişi ("Kullanıcı", "siz") arasında kurulmuştur. Sözleşme, Kullanıcı\'nın uygulama içindeki onay kutusunu işaretlemesiyle kurulur. Onay anı, onaylanan sürüm ve hesap bilgisi elektronik olarak kaydedilir.',
+        '**Hizmet sağlayıcı:** Ömer Çelik\n**Vergi numarası:** 2390997498\n**Adres:** Vişnezade Mah. Süleyman Seba Cad. No: 79 İç Kapı No: 1 Akaretler, Beşiktaş - İstanbul\n**Destek e-postası:** destek@gezgah.com\n**KVKK başvuru e-postası:** info@gezgah.com\n**Telefon:** 0552 701 77 73',
+        'Ek-1 (İçerik Kuralları), Ek-2 (Kampanya Katılım Koşulları) ve Ek-3 (Gezgah Plus Abonelik, İade ve Cayma Koşulları) bu Sözleşme\'nin ayrılmaz parçasıdır.',
       ],
     ),
     LegalSection(
-      heading: '3. Hizmetin kapsamı',
+      heading: '2. Yaş ve ehliyet',
       paragraphs: [
-        'Gezgah; kullanıcıların mekanları keşfetmesini, fotoğraflarını '
-            'incelemesini, mekan özelliklerini görmesini, menülere, sosyal '
-            'medya adreslerine, telefon numaralarına, çalışma saatlerine, '
-            'konum/uzaklık bilgilerine, yol tarifine, etkinlik bilgilerine ve '
-            'mekan açıklamalarına ulaşmasını sağlayan dijital bir keşif '
-            'platformudur. Kullanıcılar mekanları ve etkinlikleri favorilerine '
-            'ekleyebilir, ana ekranda yemek veya mekan araması yapabilir, '
-            'Gezgah\u2019ın oluşturduğu kategorilerden işletmelere ulaşabilir '
-            've mikrofon özelliğiyle sesli arama yapabilir.',
-        'Gezgah ayrıca park, mesire alanı, plaj, koy ve benzeri keşif '
-            'noktalarını harita ve liste görünümüyle sunabilir. Bu alanlara '
-            'ilişkin özellikler Gezgah ekibinin saha çalışması, manuel '
-            'incelemesi, işletme/belediye/kamuya açık kaynak bilgileri veya '
-            'mevcut dijital kaynaklar doğrultusunda oluşturulabilir.',
-        'Gezgah\u2019ın anlaşmalı işletmeleri bakımından kullanıcı, işletmeye '
-            'rezervasyon talebi gönderebilir. Rezervasyon talebinin işletmeye '
-            'iletilmesi, rezervasyonun kesinleştiği anlamına gelmez. '
-            'Kesinleşme için işletme onayı ve varsa depozito/ön ödeme adımının '
-            'tamamlanması gerekir.',
+        '18 yaşından küçük Kullanıcı, Platform\'u velisinin veya yasal temsilcisinin onayı ve gözetimiyle kullanabilir. Rezervasyon, ödeme ve abonelik gibi hukuki sonuç doğuran işlemleri yalnızca fiil ehliyetine sahip kişiler yapabilir.',
       ],
     ),
     LegalSection(
-      heading: '4. Üyelik, hesap güvenliği ve doğruluk yükümlülüğü',
+      heading: '3. Hizmetin kapsamı ve Gezgah\'ın rolü',
       paragraphs: [
-        'Kullanıcı üyelik sırasında doğru, güncel ve kendisine ait bilgileri '
-            'vermekle yükümlüdür. Kullanıcı hesabının güvenliğinden ve hesabı '
-            'üzerinden yapılan işlemlerden sorumludur. Şüpheli kullanım, sahte '
-            'bilgi, yetkisiz erişim, spam, hileli rezervasyon, başkasına ait '
-            'verilerin kullanılması veya uygulama güvenliğini tehdit eden '
-            'davranışların tespiti halinde Gezgah hesabı geçici olarak askıya '
-            'alabilir, doğrulama talep edebilir veya hesabı kapatabilir.',
-        'Gezgah; güvenlik, dolandırıcılık önleme, sistem bütünlüğü, hukuki '
-            'yükümlülükler ve kullanıcı deneyimini koruma amacıyla hesap '
-            'doğrulaması, telefon/e-posta teyidi veya ek bilgi talep edebilir.',
+        '3.1. Gezgah; mekânların (restoran, kafe, plaj, park, mesire alanı, otopark, müze vb.) keşfedilmesini, fotoğraf, özellik, menü, fiyat, çalışma saati, iletişim, konum ve yol tarifi bilgilerine ulaşılmasını, yemek ve mekân aramasını (sesli arama dâhil), favorilere eklemeyi, etkinlik ve kampanyaların görüntülenmesini, gezi rotası oluşturmayı ve paylaşmayı, rezervasyon talebi iletmeyi ve Kedy yapay zekâ asistanından yararlanmayı sağlayan dijital bir keşif platformudur.',
+        '3.2. Gezgah, işletmelerin sunduğu mal ve hizmetlerin satıcısı veya sağlayıcısı değildir. Yeme-içme ve diğer hizmetlere ilişkin sözleşme Kullanıcı ile ilgili işletme arasında kurulur. Ödeme doğrudan işletmeye yapılır.',
+        '3.3. Keşif ve arama ücretsizdir. Bazı ek özellikler Gezgah Plus üyeliğiyle sunulur (Ek-3).',
       ],
     ),
     LegalSection(
-      heading: '5. Mekan bilgileri, menüler ve çalışma saatleri',
+      heading: '4. Üyelik ve hesap güvenliği',
       paragraphs: [
-        'Uygulamada yer alan mekan özellikleri, menüler, fiyatlar, sosyal '
-            'medya adresleri, telefon numaraları, çalışma saatleri, '
-            'fotoğraflar, etkinlik bilgileri ve açıklamalar; işletme '
-            'tarafından, işletmenin Gezgah ekibine ilettiği bilgiler '
-            'doğrultusunda veya Gezgah ekibinin saha ve içerik çalışmalarıyla '
-            'girilebilir. İşletme sahibi bu bilgilerin değiştirilmesini Gezgah '
-            'ekibinden talep edebilir.',
-        'Menü fiyatları, çalışma saatleri, kampanyalar, doluluk durumu, ürün '
-            'bulunabilirliği, etkinlik içerikleri, alkol/alkolsüz seçenekler, '
-            'vale/otopark durumu ve benzeri bilgiler anlık olarak değişebilir. '
-            'Gezgah bilgilerin güncel ve doğru kalması için makul özeni '
-            'gösterir; ancak işletmenin son dakika değişikliklerinden, hatalı '
-            'bildirimlerinden, üçüncü taraf sistemlerden veya kamuya açık '
-            'kaynaklardaki hatalardan sorumlu tutulamaz.',
-        'Gezgah\u2019ın kendi QR menü sistemi üzerinden yayınlanan menülerde '
-            'Gezgah, kendisine iletilen veya ekibi tarafından sisteme girilen '
-            'bilgilerin uygulamada teknik olarak doğru gösterilmesi için makul '
-            'özen gösterir. Bununla birlikte menü içeriği, fiyat, ürün '
-            'açıklaması, alerjen bilgisi, stok bilgisi, porsiyon ve kampanya '
-            'koşulları bakımından nihai sorumluluk ilgili işletmeye aittir. '
-            'İşletmenin kendi sistemi, üçüncü taraf QR menüsü veya harici web '
-            'bağlantısı üzerinden sunduğu bilgiler için Gezgah doğruluk '
-            'garantisi vermez.',
+        '4.1. Platform\'un bir bölümü üyelik olmadan kullanılabilir. Üyelikte Kullanıcı doğru, güncel ve kendisine ait bilgileri verir. Her kişi tek hesap kullanır; hesap devredilemez.',
+        '4.2. Kullanıcı, hesabının güvenliğinden ve hesabı üzerinden yapılan işlemlerden sorumludur. Gezgah; güvenlik, dolandırıcılığın önlenmesi ve hukuki yükümlülükler nedeniyle telefon veya e-posta doğrulaması ya da ek bilgi isteyebilir.',
       ],
     ),
     LegalSection(
-      heading: '6. Mekan özellikleri ve filtreler',
+      heading: '5. Mekân bilgileri, menüler, fiyatlar ve filtreler',
       paragraphs: [
-        'Gezgah\u2019ta otopark, dijital menü, Wi-Fi, çalışma alanı, çocuk '
-            'alanı, alkol, alkolsüz seçenek, vale, çevre otoparkı, mescit, '
-            'engelsiz erişim, nargile, evcil hayvan uygunluğu, ısıtıcı, '
-            'soğutucu, toplu etkinlik, rezervasyon, yabancı dil ve benzeri '
-            'filtreler bulunabilir. Bu özellikler işletme tarafından '
-            '\u201cvar\u201d, \u201cyok\u201d, \u201cuygundur\u201d veya '
-            'benzeri seçeneklerle bildirilmiş; ya da Gezgah ekibi tarafından '
-            'gözlem/inceleme yoluyla eklenmiş olabilir.',
-        'Filtreler kullanıcıya keşif kolaylığı sağlamak içindir. Özelliklerin '
-            'fiili durumu işletme uygulamalarına, sezon şartlarına, tadilata, '
-            'kapasiteye, mevzuata veya işletme kararlarına göre değişebilir. '
-            'Kullanıcı, kendisi için kritik olan özellikleri işletmeyle '
-            'doğrudan teyit etmelidir.',
+        '5.1. Mekân özellikleri, menüler, fiyatlar, iletişim bilgileri, çalışma saatleri, fotoğraflar, etkinlik ve kampanya bilgileri; işletme tarafından Gezgah Pro üzerinden, işletmenin Gezgah ekibine ilettiği bilgilerle veya Gezgah ekibinin saha ve içerik çalışmasıyla girilir.',
+        '5.2. Fiyat, çalışma saati, doluluk, ürün bulunabilirliği, etkinlik içeriği ve benzeri bilgiler anlık değişebilir. Gezgah bilgilerin güncel kalması için makul özeni gösterir; işletmenin son dakika değişikliklerinden, hatalı bildirimlerinden ve üçüncü taraf kaynaklardaki hatalardan sorumlu değildir.',
+        '5.3. Gezgah QR menü sisteminde yayınlanan menülerde Gezgah, kendisine iletilen bilgilerin teknik olarak doğru gösterilmesi için özen gösterir. Menü içeriği, fiyat, ürün açıklaması, alerjen, porsiyon, stok ve kampanya koşulları bakımından sorumluluk ilgili işletmeye aittir. Alerjen, kalori ve besin değeri bilgileri bilgilendirme amaçlıdır; kalori değerleri tahminî olabilir. Alerjisi veya özel beslenme ihtiyacı olan Kullanıcı sipariş öncesinde işletmeden teyit almalıdır.',
+        '5.4. Otopark, Wi-Fi, çocuk alanı, engelsiz erişim, evcil hayvan uygunluğu, vale, mescit gibi filtreler işletme beyanına veya Gezgah ekibinin gözlemine dayanır ve keşfi kolaylaştırmak içindir. Kullanıcı kendisi için kritik olan özellikleri işletmeden teyit etmelidir.',
       ],
     ),
     LegalSection(
-      heading: '7. Fotoğraf, video ve görsel içerikler',
+      heading: '6. Doğrulanmış ve manuel eklenen mekânlar; görseller',
       paragraphs: [
-        'Mekan fotoğrafları veya videoları Gezgah ekibi tarafından çekilebilir, '
-            'işletme sahibi tarafından iletilebilir veya işletmenin izniyle '
-            'yayınlanabilir. Gezgah; uygulama deneyimini, kalite standardını, '
-            'marka bütünlüğünü, hukuki uygunluğu ve kullanıcı güvenliğini '
-            'korumak amacıyla görselleri yayına alıp almama, düzenleme, kırpma, '
-            'kaldırma, güncelleme veya yeniden sıralama hakkına sahiptir.',
-        'Gezgah\u2019ta yayınlanan fotoğraf, logo, video, metin, tasarım, '
-            'ikon, kategori kurgusu ve benzeri içerikler Gezgah\u2019a veya '
-            'ilgili hak sahiplerine aittir. Kullanıcı bu içerikleri '
-            'Gezgah\u2019ın yazılı izni olmadan kopyalayamaz, ticari amaçla '
-            'kullanamaz, çoğaltamaz, yeniden yayınlayamaz veya başka '
-            'platformlara aktaramaz.',
+        '6.1. Doğrulanmış mekânlar, Gezgah ekibince incelenen veya işletmeyle temas kurularak doğrulanan mekânlardır. Manuel eklenen mekânlar keşif önerisi amacıyla eklenmiş olabilir ve bilgilerinin tamamı işletmece doğrulanmamış olabilir.',
+        '6.2. Gezgah; kalite, güvenlik, hukuki uygunluk, işletme talebi veya teknik gereklilik nedeniyle bir mekânı yayına alabilir, gizleyebilir, kategorisini değiştirebilir veya yayından kaldırabilir.',
+        '6.3. Mekân fotoğraf ve videoları Gezgah ekibince çekilebilir veya işletmece iletilebilir. Gezgah görselleri düzenleyebilir, sıralayabilir veya kaldırabilir.',
       ],
     ),
     LegalSection(
-      heading: '8. Doğrulanmış ve manuel eklenen mekanlar',
+      heading: '7. Harita, konum ve açık alanlar',
       paragraphs: [
-        'Doğrulanmış mekanlar, Gezgah ekibi tarafından eklenen, incelenen veya '
-            'işletme ile temas kurularak doğrulanan mekanları ifade eder. '
-            'Manuel eklenen mekanlar ise kullanıcılara keşif önerisi sunmak '
-            'amacıyla sisteme eklenmiş olabilir ve tüm bilgileri işletme '
-            'tarafından doğrulanmamış olabilir.',
-        'Gezgah; herhangi bir işletmeyi yayına alma, yayından kaldırma, geçici '
-            'olarak gizleme, kategori değiştirme, sponsorlu gösterimden çıkarma '
-            'veya kullanıcıya göstermeme hakkını saklı tutar. Bu hak kalite, '
-            'güvenlik, hukuki uygunluk, kullanıcı deneyimi, işletme talebi, '
-            'marka politikası, teknik gereklilik veya ticari karar nedeniyle '
-            'kullanılabilir.',
+        '7.1. Uzaklık, rota ve yol tarifi bilgileri cihaz konumuna, harita sağlayıcısına ve bağlantı koşullarına göre değişebilir; mutlak doğruluğu garanti edilmez.',
+        '7.2. Park, mesire alanı, plaj, koy ve otoparklara ilişkin bilgiler (özellikler, ücret, açık/kapalı durumu, doluluk) Gezgah ekibinin incelemesine veya mevcut kaynaklara dayanır; mevsim, hava durumu, idari kararlar ve tadilat nedeniyle değişebilir. Gezgah bu alanların kullanım güvenliğini veya anlık durumunu garanti etmez.',
       ],
     ),
     LegalSection(
-      heading: '9. Harita, konum ve yol tarifi',
+      heading: '8. Sponsorlu içerikler ve reklamlar',
       paragraphs: [
-        'Gezgah, kullanıcıların harita üzerinden mekan, park, mesire alanı, '
-            'plaj ve etkinlik bulmasını sağlayabilir. Uzaklık, rota, yol tarifi '
-            've konum bilgileri cihaz konumu, harita sağlayıcısı, GPS '
-            'doğruluğu, internet bağlantısı, işletme adres bilgisi ve teknik '
-            'koşullara göre değişebilir.',
-        'Gezgah harita üzerindeki konumların, kullanıcıya olan uzaklıkların, '
-            'yol tariflerinin veya ulaşım sürelerinin mutlak doğruluğunu '
-            'garanti etmez. Kullanıcı, özellikle rezervasyon, etkinlik, mesafe '
-            'veya zaman hassasiyeti olan durumlarda konumu işletme, resmi kurum '
-            'veya ilgili harita sağlayıcısı üzerinden teyit etmelidir.',
+        '8.1. Platform\'da ana sayfada, arama sonuçlarında, kategori ve mekân sayfalarında, video alanlarında ve bildirimlerde reklam veya sponsorlu içerik gösterilebilir. Bu içerikler "sponsorlu", "reklam" veya "öne çıkan" ibaresiyle diğer içeriklerden açıkça ayrılır.',
+        '8.2. Sponsorlu gösterim, Gezgah\'ın ilgili işletmenin hizmet kalitesini garanti ettiği anlamına gelmez. Reklam veren işletmenin hizmet, fiyat, kampanya ve taahhütlerinden o işletme sorumludur.',
       ],
     ),
     LegalSection(
-      heading: '10. Park, mesire alanı ve plaj bilgileri',
+      heading: '9. Rezervasyon',
       paragraphs: [
-        'Gezgah kullanıcıların uygulama üzerinden mesire alanları, parklar, '
-            'plajlar, beach club alanları ve koylara ulaşmasını sağlayabilir. '
-            'Mesire/park özellikleri tenis kortu, WC, mescit, otopark, kamp, '
-            'tesis, plaj, göl kenarı, oyun parkı, futbol/basketbol sahası, '
-            'oturma alanı, seyir terası, piknik, yürüyüş parkuru ve ateş '
-            'yakabilme gibi başlıklardan oluşabilir. Plaj özellikleri halk '
-            'plajı, beach club, koy, dalgakıran, cankurtaran, şezlong, '
-            'yeme-içme, otopark, kayalık, çakıl, kum, ücretsiz ve ücretli gibi '
-            'başlıklardan oluşabilir.',
-        'Bu bilgiler Gezgah ekibinin incelemesi veya mevcut kaynaklar '
-            'doğrultusunda eklenir. Mevsimsel koşullar, belediye/işletme '
-            'kararları, hava durumu, tadilat, güvenlik, kapasite, '
-            'ücretlendirme ve mevzuat değişiklikleri nedeniyle bilgiler '
-            'değişebilir. Gezgah bu alanların açık/kapalı olma durumunu, '
-            'kullanım güvenliğini, ücret bilgisini veya hizmetlerin kesintisiz '
-            'sunulacağını garanti etmez.',
+        '9.1. Kullanıcı, anlaşmalı işletmeler için rezervasyon talebi oluşturabilir. Talebin iletilmesi rezervasyonun kesinleştiği anlamına gelmez; rezervasyon işletmenin onayıyla kesinleşir. İşletme talebi onaylayabilir, reddedebilir veya farklı saat önerebilir.',
+        '9.2. İşletme; kapasite, özel gün, hava koşulları veya operasyonel nedenlerle rezervasyonu iptal edebilir veya değiştirebilir. Kullanıcı uygulama bildirimi, SMS, e-posta, telefon veya WhatsApp ile bilgilendirilir.',
+        '9.3. Kullanıcı gelemeyeceği rezervasyonu makul süre önce iptal eder.',
+        '9.4. Gezgah üzerinden depozito veya ön ödeme alınmamaktadır. Rezervasyonlarda ön ödeme özelliği ileride sunulursa tutar, iptal ve iade koşulları ödemeden önce Kullanıcı\'ya açıkça gösterilir ve ayrıca onayı alınır.',
       ],
     ),
     LegalSection(
-      heading: '11. Sponsorlu içerikler ve reklamlar',
+      heading: '10. QR menü ve QR sipariş',
       paragraphs: [
-        'Gezgah uygulama içinde ana sayfa listelemelerinde, arama '
-            'sonuçlarında, kategori sayfalarında, mekan detaylarında, '
-            'sponsorlu listelemelerde, video alanlarında ve bildirimlerde '
-            'reklam veya sponsorlu içerik gösterebilir. Sponsorlu içerikler '
-            'uygun alanlarda \u201csponsorlu\u201d, \u201creklam\u201d, '
-            '\u201cöne çıkan\u201d veya benzeri ibarelerle ayrıştırılabilir.',
-        'Sponsorlu gösterim, Gezgah\u2019ın ilgili işletmeyi diğer '
-            'işletmelerden üstün gördüğü, hizmet kalitesini garanti ettiği veya '
-            'işletme adına taahhütte bulunduğu anlamına gelmez. Reklam veren '
-            'işletmelerin sunduğu hizmet, fiyat, kampanya, stok, etkinlik ve '
-            'taahhütlerden ilgili işletme sorumludur.',
+        'QR sipariş özelliğinin açık olduğu işletmelerde verilen sipariş işletmeye iletilir. Bu özellik bir ödeme aracı değildir; tahsilat işletme tarafından yapılır.',
       ],
     ),
     LegalSection(
-      heading: '12. Rezervasyon sistemi',
+      heading: '11. Kampanyalar',
       paragraphs: [
-        'Kullanıcı, Gezgah\u2019ın anlaşmalı işletmeleri için rezervasyon '
-            'talebi oluşturabilir. Talep; işletme sahibine, işletmenin yetkili '
-            'hesabına veya Gezgah tarafından belirlenen operasyon kanalına '
-            'iletilir. İşletme uygunluk görürse rezervasyonu onaylayabilir, '
-            'reddedebilir, farklı saat önerebilir veya depozito/ön ödeme talep '
-            'edebilir.',
-        'İşletme kapasitesi, özel günler, etkinlikler, hava koşulları, teknik '
-            'arızalar, masa düzeni, kullanıcı kişi sayısı veya operasyonel '
-            'nedenlerle rezervasyon iptal edilebilir veya değiştirilebilir. '
-            'Böyle bir durumda kullanıcıya uygulama bildirimi, SMS, e-posta, '
-            'telefon veya uygun başka bir kanalla bilgi verilebilir.',
+        '11.1. İşletmeler Platform\'da üç türde kampanya yayınlayabilir: (a) tüm menüde indirim, (b) ürün bazlı indirim, (c) "1 alana 1 bedava" ve benzeri koşullu kampanyalar.',
+        '11.2. Kampanyayı düzenleyen ve uygulamakla yükümlü olan, kampanyayı yayınlayan işletmedir. İşletme kampanyanın geçerli olduğu gün ve saatleri ve kampanyadan yararlanabilecek toplam kişi sayısını belirler.',
+        '11.3. Kampanyadan, işletmede yetkili kişinin gösterdiği QR kodu Gezgah uygulamasıyla okutarak yararlanırsınız. Kampanya önceden ayırtılamaz ve rezerve edilemez; kontenjan, QR kodu okutma sırasına göre dolar. Siz işletmeye ulaşmadan veya QR kodu okutmadan önce son hak başka bir kullanıcı tarafından kullanılabilir ve kampanya size kalmayabilir.',
+        '11.4. Kampanyadan yararlanma koşullarının tamamı Ek-2\'de düzenlenmiştir.',
       ],
     ),
     LegalSection(
-      heading: '13. Depozito, işlem ücreti ve ödeme',
+      heading: '12. Kedy yapay zekâ asistanı',
       paragraphs: [
-        'İşletmenin talep etmesi halinde kullanıcıdan rezervasyonu güvence '
-            'altına almak için depozito veya ön ödeme alınabilir. Ödeme '
-            'işlemleri Gezgah\u2019ın anlaşmalı ödeme kuruluşu veya üçüncü '
-            'taraf ödeme altyapısı üzerinden yürütülür. Kart numarası, CVV ve '
-            'benzeri hassas kart verileri Gezgah tarafından doğrudan '
-            'saklanmamalıdır; bu veriler ödeme kuruluşunun güvenli '
-            'altyapısında işlenir.',
-        'Gezgah, rezervasyon ve ödeme altyapısının kullanımı karşılığında '
-            'işlem ücreti tahsil edebilir. Depozito, işlem ücreti, iade '
-            'koşulları, iptal süresi, kesinti oranı ve varsa hizmet bedeli '
-            'ödeme öncesinde kullanıcıya açık şekilde gösterilmelidir. Kanundan '
-            'doğan tüketici hakları saklıdır.',
+        '12.1. Kedy; mekân arama, filtreleme, öneri ve sohbet deneyimi sunan yapay zekâ destekli bir asistandır. Yanıtlar Platform\'daki bilgiler ve yapay zekâ modelinin çıktılarıyla üretilir; her zaman doğru, güncel veya eksiksiz olmayabilir.',
+        '12.2. Kedy\'nin yanıtları bağlayıcı bir taahhüt, sağlık veya gıda güvenliği tavsiyesi, hukuki ya da finansal görüş değildir. Fiyat, alerjen ve kampanya bilgilerinde işletmenin güncel beyanı esas alınır.',
+        '12.3. Kullanıcı Kedy\'ye sağlık bilgisi, şifre, ödeme bilgisi veya başkasına ait kişisel veri yazmamalıdır.',
       ],
     ),
     LegalSection(
-      heading: '14. Kedy yapay zeka kullanımı',
+      heading: '13. Favoriler, değerlendirme ve puan',
       paragraphs: [
-        'Kedy; mekan arama, filtreleme, öneri ve sohbet deneyimi sunan yapay '
-            'zeka destekli asistandır. Kedy tarafından verilen cevaplar '
-            'uygulamadaki bilgiler, kullanıcının sorgusu, mekan verileri ve '
-            'yapay zeka modelinin çıktıları doğrultusunda oluşturulur. Yapay '
-            'zeka cevapları her zaman doğru, güncel, eksiksiz veya kullanıcı '
-            'beklentisine uygun olmayabilir.',
-        'Kedy\u2019nin önerileri profesyonel tavsiye, kesin yönlendirme, '
-            'sağlık/gıda güvenliği tavsiyesi, hukuki görüş veya finansal '
-            'tavsiye niteliği taşımaz. Kullanıcı kritik bilgileri ilgili '
-            'işletme, resmi kurum veya güvenilir kaynaklardan teyit etmelidir.',
+        '13.1. Kullanıcı mekân ve etkinlikleri favorilerine ekleyebilir; favoriler hesabında saklanır.',
+        '13.2. Kullanıcı işletmelere puan ve yorum verebilir ("değerlendirme"). Değerlendirmeler Gezgah\'ta herkese açık yayınlanmaz; yalnızca ilgili işletmenin yetkili hesabına Gezgah Pro üzerinden gösterilir ve hizmet kalitesinin ölçülmesi için Gezgah tarafından işlenir. Gezgah ileride değerlendirmeleri herkese açık hâle getirirse, önceden verilmiş değerlendirmeler Kullanıcı ayrıca bilgilendirilmeden ve kendisine seçim hakkı tanınmadan yayınlanmaz.',
+        '13.3. Değerlendirmeler Ek-1\'deki kurallara tabidir.',
       ],
     ),
     LegalSection(
-      heading: '15. Favoriler, değerlendirme ve puanlama',
+      heading: '14. Gezi rotaları ve kullanıcı içeriği',
       paragraphs: [
-        'Kullanıcı dilediği mekan veya etkinliği favorilerine ekleyebilir. '
-            'Favoriler kullanıcının hesabında saklanır ve kişiselleştirilmiş '
-            'keşif deneyimi sunmak için kullanılabilir.',
-        'Kullanıcı uygulama üzerinden işletmelere değerlendirme ve puan '
-            'verebilir. Bu değerlendirme ve puanlar ilk aşamada kullanıcı '
-            'uygulamasında yayınlanmayabilir; Gezgah Pro üzerinden ilgili '
-            'işletmeyi yöneten yetkili hesap tarafından görüntülenebilir. '
-            'Gezgah ileride değerlendirme sistemini kamuya açık hale getirmek '
-            'isterse, kullanıcıya değerlendirme akışında açık bilgilendirme '
-            'sunmalı ve değerlendirmeleri anonim, rumuzlu veya kullanıcı '
-            'ayarlarına uygun şekilde yayınlamalıdır. Geçmişte yalnızca '
-            'işletmeye gösterileceği belirtilerek alınan değerlendirmeler, '
-            'kullanıcıya ek bilgilendirme ve uygun haklar sunulmadan kamuya '
-            'açık şekilde yayınlanmamalıdır.',
-        'Kullanıcı; hakaret, tehdit, küfür, ayrımcılık, yanıltıcı bilgi, '
-            'reklam, spam, sahte deneyim, kişisel veri ifşası, başkasına ait '
-            'görsel veya telif ihlali içeren değerlendirme paylaşamaz. Gezgah '
-            'bu tür içerikleri kaldırabilir veya hesabı sınırlandırabilir.',
+        'Gezi rotaları, rota yorumları, yüklenen görseller ve bunlara verilen beğeni/beğenmeme tepkileri herkese açıktır ve Ek-1\'deki İçerik Kuralları\'na tabidir.',
+      ],
+    ),
+    LegalSection(
+      heading: '15. Bildirimler ve iletişim',
+      paragraphs: [
+        '15.1. Hesap, güvenlik, rezervasyon ve sözleşme değişikliği gibi hizmete ilişkin bilgilendirmeler uygulama içi bildirim, anlık bildirim, SMS, e-posta veya WhatsApp mesajıyla yapılır.',
+        '15.2. Genel duyurular, yenilikler ve bilgilendirmeler Gezgah\'ın resmî WhatsApp kanalından paylaşılır. Kanalı takip etmek isteğe bağlıdır ve dilediğiniz an bırakılabilir. Kanalın kullanımı ayrıca WhatsApp\'ın kendi koşullarına tabidir. Hukuki sonuç doğuran bildirimler yalnızca kanaldan yapılmaz; ayrıca uygulama içinden iletilir.',
+        '15.3. Reklam, kampanya ve tanıtım içerikli iletiler yalnızca ayrıca verdiğiniz Ticari Elektronik İleti İzni kapsamında gönderilir. Bu izni vermemek Platform\'u kullanmanıza engel değildir.',
       ],
     ),
     LegalSection(
       heading: '16. Kullanıcının yükümlülükleri',
       paragraphs: [
-        'Kullanıcı uygulamayı hukuka, dürüstlük kuralına, üçüncü kişilerin '
-            'haklarına ve Gezgah politikalarına uygun kullanmakla yükümlüdür. '
-            'Kullanıcı; sahte hesap açamaz, başkası adına işlem yapamaz, '
-            'işletmeleri yanıltamaz, bot/otomasyon kullanamaz, tersine '
-            'mühendislik yapamaz, uygulama verilerini izinsiz kazıyamaz, '
-            'sponsorlu alanları manipüle edemez veya yanlış konum/kimlik '
-            'bilgisi veremez.',
-        'Kullanıcı rezervasyonlarında iyi niyet ve nezaket kurallarına uygun '
-            'davranmalı; gelemeyeceği rezervasyonu makul süre içinde iptal '
-            'etmeli ve ödeme öncesinde kendisine gösterilen depozito/no-show '
-            'koşullarına uygun hareket etmelidir.',
+        'Kullanıcı Platform\'u hukuka ve dürüstlük kuralına uygun kullanır. Sahte hesap açmak, başkası adına işlem yapmak, işletmeleri yanıltmak, hileli rezervasyon oluşturmak, kampanyaları kötüye kullanmak, QR kodlarını kopyalamak, bot veya otomasyon kullanmak, veri kazımak, tersine mühendislik yapmak, yanlış konum veya kimlik bilgisi vermek ve Platform\'un güvenliğini zorlamak yasaktır.',
       ],
     ),
     LegalSection(
-      heading: '17. Hizmet değişiklikleri ve erişim',
+      heading: '17. Fikrî mülkiyet',
       paragraphs: [
-        'Gezgah; uygulamanın kapsamını, özelliklerini, kategori yapısını, '
-            'sponsorlu alanlarını, filtrelerini, rezervasyon sistemini, Kedy '
-            'yapay zeka özelliklerini, ödeme altyapısını ve diğer hizmet '
-            'bileşenlerini güncelleyebilir, geçici olarak durdurabilir veya '
-            'kaldırabilir. Bakım, güvenlik, teknik arıza, mevzuata uyum veya '
-            'ticari kararlar nedeniyle uygulamaya erişim geçici olarak '
-            'kesilebilir.',
+        'Gezgah adı ve logosu, Kedy markası, yazılım, tasarım, arayüz, veri tabanı yapısı, kategori ve filtre kurgusu ile Gezgah\'ın ürettiği metin, fotoğraf ve videolar Gezgah\'a veya lisans verenlerine aittir. Kullanıcı\'ya yalnızca kişisel, sınırlı, devredilemez ve münhasır olmayan bir kullanım hakkı tanınır; içerikler Gezgah\'ın yazılı izni olmadan kopyalanamaz, çoğaltılamaz, ticari amaçla kullanılamaz.',
       ],
     ),
     LegalSection(
-      heading: '18. Sorumluluğun sınırları',
+      heading: '18. Hizmet değişiklikleri ve erişim',
       paragraphs: [
-        'Gezgah uygulamayı makul özenle sunar. Bununla birlikte işletmelerin '
-            'fiili hizmet kalitesi, fiyatlandırması, ürünleri, menü içeriği, '
-            'alerjen bilgisi, çalışma saatleri, rezervasyon kapasitesi, '
-            'etkinlik iptalleri, işletme içi hizmet kusurları, üçüncü taraf '
-            'harita/ödeme/iletişim altyapıları, internet bağlantısı, cihaz '
-            'sorunları ve kullanıcı kaynaklı hatalardan sorumlu değildir.',
-        'Hiçbir hüküm Gezgah\u2019ın ağır kusurundan, kasıtlı davranışından '
-            'veya emredici mevzuat gereği sınırlandırılamayacak '
-            'sorumluluklarından muafiyet anlamına gelmez.',
+        'Gezgah Platform\'un özelliklerini geliştirebilir, değiştirebilir veya kaldırabilir. Bakım, güvenlik, teknik arıza veya mevzuata uyum nedeniyle erişim geçici olarak kesilebilir. Ücretli bir özelliğin kaldırılması hâlinde kullanılmayan döneme ilişkin tüketici hakları saklıdır.',
       ],
     ),
     LegalSection(
-      heading: '19. Fikri mülkiyet',
+      heading: '19. Sorumluluk',
       paragraphs: [
-        'Gezgah adı, logosu, tasarımları, yazılımları, veri tabanı yapısı, '
-            'kategori ve filtre kurgusu, arayüzleri, metinleri, görsel düzeni, '
-            'Kedy markası ve uygulama içi tüm özgün unsurlar Gezgah\u2019a veya '
-            'lisans verenlerine aittir. Kullanıcıya yalnızca kişisel, sınırlı, '
-            'devredilemez ve münhasır olmayan kullanım hakkı verilir.',
+        '19.1. Gezgah Platform\'u makul özenle sunar. İşletmelerin fiilî hizmet kalitesinden, fiyatlandırmasından, ürünlerinden, menü ve alerjen bilgisinden, kampanyayı uygulamasından, rezervasyon kapasitesinden ve etkinlik iptallerinden ilgili işletme sorumludur. Gezgah; üçüncü taraf harita, ödeme ve iletişim altyapılarından, internet bağlantısından ve cihaz sorunlarından kaynaklanan aksaklıklardan sorumlu değildir.',
+        '19.2. Bu Sözleşme\'nin hiçbir hükmü Gezgah\'ın kastından veya ağır kusurundan doğan sorumluluğunu ve tüketicinin emredici hükümlerden doğan haklarını sınırlamaz.',
       ],
     ),
     LegalSection(
-      heading: '20. Hesap silme ve fesih',
+      heading: '20. Hesabın silinmesi, askıya alınması ve fesih',
       paragraphs: [
-        'Kullanıcı Hesabım ekranından kişisel bilgilerini yönetebilir, '
-            'izinlerini değiştirebilir ve hesabını dilediği zaman silebilir.',
-        'Hesap silme talebi sonrası kişisel veriler; hukuki yükümlülükler, '
-            'ödeme/rezervasyon uyuşmazlıkları, güvenlik kayıtları ve kanuni '
-            'saklama süreleri saklı kalmak üzere silinir, yok edilir veya '
-            'anonim hale getirilir.',
-        'Gezgah, kullanıcının sözleşmeye aykırı davranması, sahte işlem '
-            'yapması, sistem güvenliğini tehdit etmesi, işletmelere veya diğer '
-            'kullanıcılara zarar vermesi veya hukuki zorunluluk doğması '
-            'halinde hesabı askıya alabilir veya feshedebilir.',
+        '20.1. Kullanıcı hesabını Hesabım ekranından dilediği an silebilir. Silme sonrasında kişisel veriler, mevzuattaki saklama yükümlülükleri ve devam eden uyuşmazlıklar saklı kalmak üzere silinir, yok edilir veya anonim hâle getirilir.',
+        '20.2. Gezgah; Sözleşme\'ye aykırılık, sahte işlem, güvenlik tehdidi veya işletmelere ve diğer kullanıcılara zarar verilmesi hâlinde hesabı askıya alabilir veya kapatabilir. Kullanıcı\'ya gerekçesi bildirilir; Kullanıcı destek@gezgah.com üzerinden itiraz edebilir.',
       ],
     ),
     LegalSection(
       heading: '21. Sözleşme değişiklikleri',
       paragraphs: [
-        'Gezgah; mevzuat, uygulama özellikleri, ödeme modeli, rezervasyon '
-            'sistemi, veri işleme faaliyetleri veya ticari süreçlerdeki '
-            'değişiklikler nedeniyle bu Sözleşme\u2019yi güncelleyebilir. '
-            'Önemli değişiklikler uygulama içi bildirim, e-posta veya uygun '
-            'diğer yollarla duyurulur. Kullanıcı değişiklikleri kabul etmiyorsa '
-            'hesabını silebilir ve uygulamayı kullanmayı bırakabilir.',
+        'Gezgah; mevzuat, Platform özellikleri veya veri işleme faaliyetlerindeki değişiklikler nedeniyle bu Sözleşme\'yi güncelleyebilir. Esaslı değişiklikler yürürlüğe girmeden önce uygulama içinde yeniden onayınıza sunulur ve ayrıca WhatsApp kanalından duyurulur. Yeni sürümü onaylamayan Kullanıcı hesabını silebilir; onaylanmayan sürüm o Kullanıcı bakımından geçmişe dönük sonuç doğurmaz.',
       ],
     ),
     LegalSection(
-      heading: '22. Uygulanacak hukuk ve uyuşmazlık çözümü',
+      heading: '22. Kişisel veriler',
       paragraphs: [
-        'Bu Sözleşme Türkiye Cumhuriyeti hukukuna tabidir. Tüketici sıfatıyla '
-            'işlem yapan kullanıcıların kanundan doğan tüketici hakları '
-            'saklıdır. Uyuşmazlıklarda parasal sınırlar dahilinde tüketici '
-            'hakem heyetleri ve yetkili tüketici mahkemeleri; diğer hallerde '
-            'yetkili mahkemeler ve icra daireleri görevli olabilir.',
+        'Kişisel verilerin işlenmesine ilişkin bilgiler Gizlilik ve Kişisel Veriler Aydınlatma Metni\'nde yer alır. Bu metin bir sözleşme hükmü değil, bilgilendirmedir.',
+      ],
+    ),
+    LegalSection(
+      heading: '23. Uygulanacak hukuk ve uyuşmazlık',
+      paragraphs: [
+        'Bu Sözleşme Türk hukukuna tabidir. Tüketici sıfatını taşıyan Kullanıcı, 6502 sayılı Kanun\'daki parasal sınırlara göre yerleşim yerindeki veya işlemin yapıldığı yerdeki Tüketici Hakem Heyeti\'ne veya Tüketici Mahkemesi\'ne başvurabilir.',
+      ],
+    ),
+    LegalSection(
+      heading: 'EK-1: İÇERİK KURALLARI (GEZİ ROTALARI, YORUM VE DEĞERLENDİRMELER)',
+      paragraphs: [
+        '1. Kapsam. Bu kurallar; gezi rotalarını, rota yorumlarını, işletmelere verilen puan ve yorumları (değerlendirmeler), yüklenen görselleri ve bunlara verilen beğeni/beğenmeme tepkilerini ("Kullanıcı İçeriği") kapsar.',
+        '2. Gezi rotaları. Rota; sıralı mekân listesi, başlık, açıklama, kapak görseli, durak notları ve Kullanıcı\'nın beyan ettiği harcama bilgisinden oluşur. Rota "herkese açık" veya "gizli" yayınlanabilir. Herkese açık rotalar Platform\'da ve Gezgah\'ın tanıtım mecralarında, rotayı oluşturanın adı ve profil görseliyle gösterilir. Gizli rotaları yalnızca sahibi görür. Rota oluşturma özelliği Gezgah Plus üyeliğine bağlı olabilir.',
+        '3. Bir mekânın rotada yer alması, o mekânla Gezgah arasında ticari ilişki bulunduğu veya mekânın rotayı onayladığı anlamına gelmez. Rota içeriği ve harcama bilgisi, rotayı oluşturanın kişisel görüş ve beyanıdır.',
+        '4. Rota sahibi rotasını düzenleyebilir, gizleyebilir, yorumlara kapatabilir veya silebilir. Rota silindiğinde bağlı yorum ve tepkiler de erişilemez olur. Rotadan üretilip üçüncü kişilerce indirilmiş paylaşım görselleri Gezgah\'ın kontrolünde olmadığından silme işlemi bu kopyaları kapsamaz.',
+        '5. Değerlendirmeler. Değerlendirmeler herkese açık yayınlanmaz; yalnızca ilgili işletmeye gösterilir. Her üyenin bir mekân için tek değerlendirmesi olur; yeni gönderim eskisini günceller. Değerlendirmeler ve rota yorumları gerçek ve kişisel deneyime dayanmalıdır. Ücret, indirim, hediye veya başka bir menfaat karşılığı yazılan, birden çok hesapla tekrarlanan, rakip işletmeyi hedef alan veya puanı yapay biçimde etkilemeye yönelik değerlendirmeler yasaktır. Bir kampanyadan yararlanmış olmak tek başına değerlendirme yazmaya engel değildir; ancak işletme kampanyayı olumlu yorum şartına bağlayamaz.',
+        '6. Beğeni ve beğenmeme tepkileri yalnızca sıralama verisidir; içeriğin doğruluğunu onaylamaz. İşletme yetkilileri kendi işletmelerinin yer aldığı rotalara işletme rozetiyle yorum yapabilir.',
+        '7. Yasaklı içerik. Hakaret, küfür, tehdit, nefret söylemi ve ayrımcılık; asılsız suçlama ve iftira; üçüncü kişilere ait kişisel veriler (çalışan adı, telefon numarası, araç plakası, kamera görüntüsü vb.); gizli reklam, spam ve başka platformlara yönlendirme; hukuka aykırı ürün veya hizmet tanıtımı; müstehcen içerik; başkasının kimliğine bürünme; otomatik araç veya çok sayıda hesapla manipülasyon; ilgisiz içerik.',
+        '8. Lisans. Kullanıcı İçeriği üzerindeki haklar içeriği oluşturana aittir. Kullanıcı, içeriğini yayınlamakla Gezgah\'a; içeriğin Platform\'da ve Platform\'un tanıtım mecralarında kullanılması, çoğaltılması, yayılması, işlenmesi (boyutlandırma, kapak ve paylaşım görseli üretimi gibi) ve umuma iletilmesi için dünya çapında, bedelsiz, alt lisans verilebilir, münhasır olmayan bir kullanım hakkı tanır. İçerik silindiğinde bu hak ileriye dönük olarak sona erer.',
+        '9. Kullanıcı; yüklediği görsellerin kendisine ait olduğunu veya gerekli izinleri aldığını, görsellerdeki kişilerin rızasının bulunduğunu ve içeriğin üçüncü kişilerin haklarını ihlal etmediğini beyan eder.',
+        '10. Moderasyon. Gezgah, 5651 sayılı Kanun kapsamında yer sağlayıcıdır; Kullanıcı İçeriğini yayından önce denetlemekle yükümlü değildir. Kurallara aykırı içeriği kaldırabilir, gizleyebilir veya sıralamasını değiştirebilir; tekrarı hâlinde hesabı askıya alabilir. İçeriği kaldırılan Kullanıcı\'ya bilgi verilir. Kaldırma, içeriğin hukuka aykırılığının kabulü anlamına gelmez.',
+        '11. Bildirim. Hukuka aykırı olduğu düşünülen içerik; içeriğin adresi, ihlalin niteliği ve gerekçesiyle destek@gezgah.com adresine bildirilir. Bildirimler makul sürede değerlendirilir.',
+        '12. Kullanıcı İçeriği onu oluşturanın görüşüdür; Gezgah içeriğin doğruluğunu taahhüt etmez. Beğeni sayıları ve rota istatistikleri bilgilendirme amaçlıdır.',
+      ],
+    ),
+    LegalSection(
+      heading: 'EK-2: KAMPANYA KATILIM KOŞULLARI',
+      paragraphs: [
+        '1. Kampanyanın tarafı. Kampanyalar ilgili işletme tarafından Gezgah Pro üzerinden oluşturulur. İndirim oranını, kapsamdaki ürünleri, geçerli gün ve saatleri ve kampanyadan yararlanabilecek toplam kişi sayısını (kontenjan) işletme belirler. Kampanyayı uygulamakla yükümlü olan işletmedir. Gezgah kampanyanın duyurulmasına ve kullanımın doğrulanmasına aracılık eder; satışın tarafı değildir.',
+      ],
+    ),
+    LegalSection(
+      heading: '2. Kampanya türleri.',
+      paragraphs: [
+        'a) Tüm menüde indirim: Belirtilen oran, kampanya ekranında gösterilen istisnalar dışında tüm menü ürünlerine uygulanır.\nb) Ürün bazlı indirim: İndirim yalnızca kampanyada belirtilen ürünlere uygulanır.\nc) Koşullu kampanya ("1 alana 1 bedava" vb.): Fayda, kampanya ekranında belirtilen koşulun yerine getirilmesine bağlıdır; bedelsiz verilecek ürün kampanya ekranında belirtilen üründür.\nMevzuat gereği alkollü içkiler ve tütün mamulleri hiçbir kampanyanın kapsamında değildir.',
+        '3. Yararlanma. Kampanyadan yararlanmak için hesabınıza giriş yapmış olmanız ve işletmede, yetkili kişinin Gezgah Pro uygulamasında gösterdiği QR kodu Gezgah uygulamasıyla okutmanız gerekir. Kampanya hakkı yalnızca QR kodun okutulduğu ve sistemin kullanımı onayladığı anda doğar. QR kod okutulmadan kampanya uygulanmaz.',
+      ],
+    ),
+    LegalSection(
+      heading: '4. Süre, kontenjan ve rezerve edilememe.',
+      paragraphs: [
+        '4.1. Kampanya yalnızca işletmenin belirlediği gün ve saat aralığında ve belirlediği toplam kişi sayısı (kontenjan) dolmadığı sürece geçerlidir. Süre bittiğinde veya kontenjan dolduğunda kampanya kendiliğinden sona erer.\n4.2. Kampanya önceden ayırtılamaz, rezerve edilemez ve sizin adınıza bekletilemez. Kampanyayı uygulamada görüntülemeniz, favorilerinize eklemeniz, işletmeye rezervasyon yaptırmanız, işletmeye doğru yola çıkmanız, işletmeye gelmiş veya sipariş vermiş olmanız size kampanya hakkı kazandırmaz.\n4.3. Kontenjan, QR kodu okutma sırasına göre dolar. Siz işletmeye ulaşmadan veya QR kodu okutmadan hemen önce son hak başka bir kullanıcı tarafından kullanılabilir; bu durumda kampanya size kalmaz ve ürün veya hizmet için işletmenin normal fiyatı uygulanır.\n4.4. Uygulamada gösterilen kalan kişi sayısı bilgilendirme amaçlıdır ve anlık değişir; gösterilen sayı ile QR okutma anındaki durum farklı olabilir.\n4.5. Kontenjanın dolması veya sürenin bitmesi nedeniyle kampanyadan yararlanamamanız hâlinde Gezgah\'ın ve işletmenin kampanyayı uygulama, yol ve zaman masrafınızı karşılama veya başka bir telafi sunma yükümlülüğü yoktur.',
+        '5. Tek kullanım. Her Kullanıcı aynı kampanyadan yalnızca bir kez yararlanabilir. Kullanım hakkı kişiseldir; devredilemez, satılamaz, nakde çevrilemez, sonraki bir tarihe aktarılamaz.',
+        '6. Birleştirme. İşletme kampanya ekranında aksini belirtmedikçe kampanyalar birbiriyle ve işletmenin diğer indirimleriyle birleştirilemez.',
+        '7. Kullanımın kaydı. QR kodun okutulmasıyla kullanım kaydedilir ve kontenjandan düşülür. Sipariş vermeden önce QR kodu okutup kampanyanın onaylandığını görmeniz önerilir. Kayıttan sonra siparişten vazgeçilirse kullanım hakkının iadesi işletmenin onayına bağlıdır. Ürünün tükenmesi gibi işletmeden kaynaklanan nedenlerle kampanya uygulanamazsa kullanım hakkınız iade edilir.',
+        '8. Fiyat. İndirim, işletmenin menüsünde yer alan tüm vergiler dâhil satış fiyatı üzerinden hesaplanır. İndirim oranının, indirimden önceki fiyatın ve kampanya koşullarının doğruluğundan işletme sorumludur.',
+        '9. Değişiklik ve sona erme. İşletme kampanyayı ileriye dönük olarak değiştirebilir veya sona erdirebilir. Değişiklikten önce QR kod okutularak kazanılmış kullanım hakkı bundan etkilenmez.',
+        '10. Kötüye kullanım. Birden fazla hesap açılması, QR kodun kopyalanması veya ekran görüntüsüyle kullanılması, sistemin yanıltılması hâllerinde Gezgah ilgili kullanımı geçersiz sayabilir ve hesabı askıya alabilir.',
+        '11. Şikâyet. Kampanya uygulanmaz veya eksik uygulanırsa önce işletmeye, sonuç alınamazsa destek@gezgah.com adresine başvurabilirsiniz. Gezgah kullanım kayıtlarını inceler, işletmeden açıklama ister ve sonucu size bildirir. İşletmeye karşı Tüketici Hakem Heyeti\'ne veya Tüketici Mahkemesi\'ne başvurma hakkınız saklıdır.',
+      ],
+    ),
+    LegalSection(
+      heading: 'EK-3: GEZGAH PLUS ABONELİK, İADE VE CAYMA KOŞULLARI (ÖN BİLGİLENDİRME)',
+      paragraphs: [
+        '1. Sağlayıcı. Ömer Çelik, vergi numarası 2390997498, Vişnezade Mah. Süleyman Seba Cad. No: 79 İç Kapı No: 1 Akaretler, Beşiktaş - İstanbul, destek@gezgah.com, 0552 701 77 73.',
+        '2. Hizmetin niteliği. Gezgah Plus, uygulama içinden satın alınan dijital içerik ve abonelik hizmetidir; fiziksel ürün veya teslimat yoktur. Abonelik, satın almanın tamamlanmasıyla anında kullanıma açılır. Kapsam, süre ve tüm vergiler dâhil toplam bedel satın alma ekranında gösterilir.',
+        '3. Ödeme. Bedel iOS\'ta Apple App Store, Android\'de Google Play üzerinden tahsil edilir. Gezgah kart bilgilerinize erişmez.',
+        '4. Otomatik yenileme ve iptal. Abonelik, dönem bitiminden en az 24 saat önce iptal edilmedikçe aynı süreyle kendiliğinden yenilenir. İptal, cihazınızın uygulama mağazası hesap ayarlarından dilediğiniz an yapılabilir ve mevcut dönemin sonunda geçerli olur; dönem sonuna kadar Plus özelliklerini kullanmaya devam edersiniz. Ücretsiz deneme sunulmuşsa, deneme bitiminden en az 24 saat önce iptal edilmeyen abonelik ücretli olarak devam eder.',
+        '5. Cayma hakkı. Mesafeli Sözleşmeler Yönetmeliği\'nin 15. maddesi uyarınca, elektronik ortamda anında ifa edilen hizmetlere ve tüketiciye anında teslim edilen gayrimaddi mallara ilişkin sözleşmelerde cayma hakkı kullanılamaz. Gezgah Plus satın alma anında kullanıma açıldığından 14 günlük cayma hakkı bulunmamaktadır. Satın alma ekranında bu bilgiyi gördüğünüzü ve hizmetin hemen başlamasını istediğinizi ayrıca onaylarsınız.',
+        '6. İade. Hizmetin teknik arıza nedeniyle hiç sunulamaması, mükerrer veya hatalı tahsilat hâllerinde iade talep edebilirsiniz. Talepler öncelikle satın almanın yapıldığı mağaza üzerinden iletilir (Apple için reportaproblem.apple.com, Google Play için mağaza içi iade akışı); ayrıca destek@gezgah.com adresine hesap bilgisi, satın alma tarihi ve makbuz numarasıyla yazabilirsiniz. Onaylanan iadeler ödemenin yapıldığı yöntemle yapılır.',
+        '7. Şikâyet ve uyuşmazlık. Şikâyetlerinizi destek@gezgah.com adresine iletebilir; parasal sınırlara göre Tüketici Hakem Heyeti\'ne veya Tüketici Mahkemesi\'ne başvurabilirsiniz.',
       ],
     ),
   ],
-  'KVKK Aydınlatma Metni': [
+  'Gizlilik ve Kişisel Veriler Aydınlatma Metni': [
+    LegalSection(
+      paragraphs: [
+        '**Sürüm:** aydinlatma-v2 · **Yürürlük:** 16.12.2026',
+      ],
+    ),
+    LegalSection(
+      paragraphs: [
+        'Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") m.10 uyarınca sizi bilgilendirmek için hazırlanmıştır; önceki KVKK Aydınlatma Metni, Gizlilik Politikası ve Çerez Politikası\'nın yerini alır. Bu metni okumanız bir rıza beyanı değildir.',
+      ],
+    ),
     LegalSection(
       heading: '1. Veri sorumlusu',
       paragraphs: [
-        '6698 sayılı Kişisel Verilerin Korunması Kanunu (\u201cKVKK\u201d) '
-            'kapsamında kişisel verileriniz veri sorumlusu sıfatıyla '
-            '**Ömer Çelik** tarafından işlenmektedir.',
-        '**Veri sorumlusu:** Ömer Çelik\n'
-            '**Vergi numarası:** 2390997498\n'
-            '**Adres:** Vi\u015fnezade Mah. S\u00fcleyman Seba Cad. No: 79 \u0130\u00e7 Kap\u0131 No: 1 Akaretler, Be\u015fikta\u015f - \u0130stanbul\n'
-            '**KVKK başvuru e-postası:** info@gezgah.com\n'
-            '**Destek e-postası:** destek@gezgah.com',
+        '**Veri sorumlusu:** Ömer Çelik ("Gezgah")\n**Vergi numarası:** 2390997498\n**Adres:** Vişnezade Mah. Süleyman Seba Cad. No: 79 İç Kapı No: 1 Akaretler, Beşiktaş - İstanbul\n**KVKK başvuru e-postası:** info@gezgah.com · Destek: destek@gezgah.com',
       ],
     ),
     LegalSection(
-      heading: '2. İşlenen kişisel veri kategorileri',
+      heading: '2. İşlenen kişisel veriler',
       paragraphs: [
-        'Gezgah tarafından işlenebilecek kişisel veri kategorileri şunlardır: '
-            'kimlik verileri, iletişim verileri, kullanıcı işlem verileri, '
-            'konum verileri, cihaz ve işlem güvenliği verileri, rezervasyon '
-            'verileri, ödeme/depozito işlem verileri, favori ve tercih '
-            'verileri, pazarlama izin verileri, değerlendirme/puanlama '
-            'verileri, destek talebi verileri, Kedy yapay zeka etkileşim '
-            'verileri ve uygulama içi izin kayıtları.',
+        '**a) Kimlik ve iletişim:** ad, soyad, telefon numarası, e-posta; isteğe bağlı profil görseli, doğum tarihi, cinsiyet.\n**b) Kullanım ve tercih:** arama geçmişi, favoriler, görüntülenen mekân ve etkinlikler, dil ve bildirim tercihleri.\n**c) Rezervasyon ve sipariş:** tarih, saat, kişi sayısı, talep notu, durum; QR sipariş içeriği.\n**d) Kampanya:** yararlanılan kampanya, ilgili işletme, QR kodun okutulduğu tarih ve saat, kullanım durumu.\n**e) Kullanıcı içeriği:** gezi rotaları, rota yorumları, tepkiler, yüklenen görseller, gönderim tarihi; işletmelere verdiğiniz puan ve yorumlar (değerlendirmeler).\n**f) Konum:** yalnızca izin verdiğinizde cihazın anlık konumu.\n**g) Ses:** yalnızca sesli aramayı başlattığınızda, arama sorgusuna dönüştürülen ses girdisi.\n**h) Kedy:** asistana yazdığınız veya söylediğiniz sorgular ve verilen yanıtlar.\n**i) Abonelik:** Gezgah Plus abonelik durumu. Ödeme Apple App Store veya Google Play üzerinden alınır; kart bilgileriniz Gezgah\'a ulaşmaz.\n**j) Cihaz ve işlem güvenliği:** cihaz belirteci, işletim sistemi, uygulama sürümü, IP adresi, oturum ve işlem kayıtları, hata kayıtları, bildirim belirteci.\n**k) İzin ve onay kayıtları:** sözleşme onayı, açık rıza ve ticari ileti izni/ret kayıtları (tarih, saat, sürüm, kanal).\n**l) Destek ve iletişim:** e-posta, telefon veya WhatsApp üzerinden bize ilettiğiniz talep ve yazışmalar.',
       ],
     ),
     LegalSection(
-      heading: '3. Kişisel verilerin işlenme amaçları',
+      heading: '3. İşleme amaçları ve hukuki sebepler',
       paragraphs: [
-        '• Üyelik oluşturma, hesap yönetimi ve kullanıcı kimliğinin '
-            'doğrulanması.',
-        '• Mekan, menü, etkinlik, park, plaj, mesire alanı ve harita '
-            'deneyiminin sağlanması.',
-        '• Yakınlık, yol tarifi, konum tabanlı keşif ve arama özelliklerinin '
-            'çalıştırılması.',
-        '• Mikrofonla sesli arama fonksiyonunun sunulması.',
-        '• Kedy yapay zeka asistanı ile mekan önerisi ve sohbet deneyimi '
-            'sağlanması.',
-        '• Favoriler, kullanıcı tercihleri ve kişiselleştirilmiş keşif '
-            'deneyiminin oluşturulması.',
-        '• Rezervasyon talebinin alınması, işletmeye iletilmesi, '
-            'onay/ret/iptal süreçlerinin yürütülmesi.',
-        '• Depozito/ön ödeme, işlem ücreti, ödeme, iade, muhasebe ve finans '
-            'kayıtlarının oluşturulması.',
-        '• Değerlendirme ve puanların ilgili işletmeye Gezgah Pro üzerinden '
-            'gösterilmesi; kalite ölçümü yapılması.',
-        '• Kampanya, etkinlik, sponsorlu içerik ve ticari bildirimlerin '
-            'kullanıcı tercihleri doğrultusunda gönderilmesi.',
-        '• Kullanıcı destek taleplerinin yönetilmesi; güvenlik, dolandırıcılık '
-            've kötüye kullanımın önlenmesi.',
-        '• Hata kayıtlarının tutulması, ürün geliştirme, analitik, raporlama '
-            've anonim istatistik üretimi.',
-        '• Yasal yükümlülüklerin yerine getirilmesi, yetkili kurum taleplerinin '
-            'karşılanması, uyuşmazlıkların çözülmesi ve hakların korunması.',
+        'a) Üyeliğin oluşturulması, kimlik doğrulama, keşif, arama, sesli arama, favori, harita, rota, rezervasyon, QR sipariş ve Kedy hizmetlerinin sunulması; Plus aboneliğinin doğrulanması — sözleşmenin kurulması ve ifası (KVKK m.5/2-c).\nb) Kampanya kullanımının doğrulanması, kişi başı tek kullanım ve kontenjan kuralının uygulanması — sözleşmenin ifası (m.5/2-c).\nc) Hizmete ilişkin bilgilendirmelerin (hesap, güvenlik, rezervasyon, sözleşme değişikliği) iletilmesi — sözleşmenin ifası (m.5/2-c).\nd) Güvenliğin sağlanması, dolandırıcılık ve kötüye kullanımın önlenmesi, içerik moderasyonu, hata giderme, hizmetin geliştirilmesi, anonim istatistik üretimi, değerlendirmelerin ilgili işletmeye gösterilmesi — meşru menfaat (m.5/2-f).\ne) İşlem ve trafik kayıtlarının, muhasebe kayıtlarının ve ticari ileti izin kayıtlarının tutulması; yetkili makam taleplerinin karşılanması — hukuki yükümlülük (m.5/2-ç) ve kanunlarda açıkça öngörülme (m.5/2-a).\nf) Şikâyet ve uyuşmazlıkların çözümü — bir hakkın tesisi, kullanılması veya korunması (m.5/2-e).\ng) Herkese açık yayınladığınız rota ve yorumlarda ad ve profil görselinizin gösterilmesi — sözleşmenin ifası (m.5/2-c) ve tarafınızca alenileştirme (m.5/2-d).\nh) Konum verisiyle yakındaki mekânların ve uzaklığın gösterilmesi — açık rıza (m.5/1).\ni) Kullanım verilerinize göre kişiselleştirilmiş kampanya, sponsorlu mekân ve öneri sunulması; pazarlama amaçlı tanımlayıcıların kullanılması — açık rıza (m.5/1).\nj) Reklam, kampanya ve tanıtım içerikli iletilerin gönderilmesi — açık rıza (m.5/1) ve 6563 sayılı Kanun kapsamındaki onay.',
       ],
     ),
     LegalSection(
-      heading: '4. Kişisel verilerin işlenme hukuki sebepleri',
+      heading: '4. Toplama yöntemi',
       paragraphs: [
-        'Kişisel verileriniz KVKK m.5 ve ilgili mevzuatta yer alan hukuki '
-            'sebeplere dayanılarak işlenir. Başlıca hukuki sebepler şunlardır: '
-            'bir sözleşmenin kurulması veya ifası için gerekli olması; veri '
-            'sorumlusunun hukuki yükümlülüğünü yerine getirmesi; bir hakkın '
-            'tesisi, kullanılması veya korunması için veri işlemenin zorunlu '
-            'olması; ilgili kişinin temel hak ve özgürlüklerine zarar vermemek '
-            'kaydıyla veri sorumlusunun meşru menfaati; kanunlarda açıkça '
-            'öngörülmesi; ilgili kişinin kendisi tarafından alenileştirilmiş '
-            'olması ve gerekli hallerde açık rıza.',
+        'Veriler; üyelik formu, hesap, rezervasyon, kampanya (QR okutma), değerlendirme ve rota ekranları, Kedy sohbeti, sesli arama, cihaz izinleri, çerez ve benzeri teknolojiler, destek talepleri ve sistem kayıtları aracılığıyla otomatik veya kısmen otomatik yollarla toplanır.',
       ],
     ),
     LegalSection(
-      heading: '5. Kişisel verilerin aktarılması',
+      heading: '5. Kampanyalarda paylaşım',
       paragraphs: [
-        'Kişisel verileriniz; rezervasyon talebinin yürütülmesi için ilgili '
-            'işletmeye; ödeme/depozito işlemleri için ödeme kuruluşuna; '
-            'bildirim, SMS, e-posta, sunucu, barındırma, veri tabanı, '
-            'analitik, hata izleme, güvenlik, harita, müşteri destek ve yapay '
-            'zeka altyapısı sağlayıcılarına; mali müşavir, hukuk danışmanı ve '
-            'denetçilere; yetkili kamu kurum ve kuruluşlarına; uyuşmazlık '
-            'halinde mahkemeler, icra daireleri ve yetkili mercilere '
-            'aktarılabilir.',
-        'Aktarım yalnızca ilgili amaçla sınırlı, ölçülü ve hukuki dayanağa '
-            'uygun şekilde yapılmalıdır. Yurt dışına veri aktarımı söz konusuysa '
-            'KVKK m.9 ve ilgili ikincil mevzuatta öngörülen uygun aktarım '
-            'mekanizması ayrıca belirlenmeli; gerekiyorsa kullanıcıdan ayrı '
-            'açık rıza alınmalıdır.',
+        'QR kodu okuttuğunuzda kampanya kullanımınız (hesabınız, kampanya, işletme, tarih ve saat) kaydedilir; bu kayıt kişi başı tek kullanım ve kontenjan kuralının uygulanması için zorunludur. İşletmeye kampanyanın geçerli olduğu ve kullanıldığı bilgisi ile kullanımı doğrulamak için gerekli asgari bilgi (profil adınız gibi) gösterilir. Telefon numaranız ve e-posta adresiniz kampanya nedeniyle işletmeyle paylaşılmaz. İşletmelere sunulan kampanya raporları toplu ve kimliksizdir.',
       ],
     ),
     LegalSection(
-      heading: '6. Kişisel veri toplama yöntemleri',
+      heading: '6. Konum ve mikrofon',
       paragraphs: [
-        'Kişisel verileriniz; mobil uygulama üyelik formu, hesap ekranı, '
-            'rezervasyon ekranı, ödeme/depozito ekranı, favori ve değerlendirme '
-            'işlemleri, Kedy sohbet ekranı, sesli arama, cihaz izinleri, '
-            'çerez/SDK teknolojileri, destek talepleri, bildirim izinleri, '
-            'işletme ile yürütülen rezervasyon süreçleri ve sistem kayıtları '
-            'aracılığıyla otomatik veya otomatik olmayan yollarla toplanabilir.',
+        'Konum paylaşımı isteğe bağlıdır; yalnızca yakınlık, harita ve yol tarifi için kullanılır, sürekli takip yapılmaz. Mikrofon yalnızca sesli aramayı başlattığınızda kullanılır; arka planda dinleme yapılmaz. Her iki izin cihaz ayarlarından kapatılabilir; kapalıyken temel özellikler çalışmaya devam eder.',
       ],
     ),
     LegalSection(
-      heading: '7. Saklama ve imha',
+      heading: '7. Kedy',
       paragraphs: [
-        'Kişisel verileriniz işleme amacının gerektirdiği süre boyunca ve '
-            'ilgili mevzuatta öngörülen saklama süreleri kadar saklanır. '
-            'İşleme sebebi ortadan kalktığında veriler silinir, yok edilir veya '
-            'anonim hale getirilir. Anonim hale getirilen veriler kullanıcıyla '
-            'ilişkilendirilemeyecek şekilde istatistik, raporlama ve ürün '
-            'geliştirme amacıyla kullanılabilir.',
+        'Kedy\'ye ilettiğiniz sorgular yanıt üretmek, güvenlik kontrolleri yapmak ve hizmet kalitesini iyileştirmek için işlenir. Yanıtların üretilmesinde OpenAI (ABD) yapay zekâ altyapısı kullanılır; sorgunuz yanıt üretilmesi için bu sağlayıcıya iletilir. Kedy\'ye sağlık bilgisi gibi özel nitelikli veri, şifre, ödeme bilgisi veya başkasına ait kişisel veri yazmayınız.',
       ],
     ),
     LegalSection(
-      heading: '8. İlgili kişinin hakları',
+      heading: '8. Herkese açık içerik ve değerlendirmeler',
       paragraphs: [
-        'KVKK m.11 kapsamında; kişisel verilerinizin işlenip işlenmediğini '
-            'öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amaca '
-            'uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt '
-            'dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış '
-            'işlenmişse düzeltilmesini isteme, şartları oluşmuşsa silinmesini '
-            'veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü '
-            'kişilere bildirilmesini isteme, münhasıran otomatik sistemler '
-            'yoluyla aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve '
-            'kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın '
-            'giderilmesini talep etme haklarına sahipsiniz.',
+        'Bir rotayı herkese açık yayınladığınızda veya bir rotaya yorum yaptığınızda adınız, profil görseliniz, içerik metniniz, görselleriniz ve gönderim tarihi diğer kullanıcılara ve internet kullanıcılarına görünür. İçeriğinizi dilediğiniz an düzenleyebilir, gizleyebilir veya silebilirsiniz; silinen içerik yedeklerde kısa süre kalabilir.',
+        'İşletmelere verdiğiniz puan ve yorumlar herkese açık yayınlanmaz; yalnızca ilgili işletmenin yetkili hesabına gösterilir.',
       ],
     ),
     LegalSection(
-      heading: '9. Başvuru yöntemi',
+      heading: '9. Verilerin aktarıldığı taraflar',
       paragraphs: [
-        'KVKK kapsamındaki taleplerinizi **info@gezgah.com** adresine '
-            'veya **Vi\u015fnezade Mah. S\u00fcleyman Seba Cad. No: 79 \u0130\u00e7 Kap\u0131 No: 1 Akaretler, Be\u015fikta\u015f - \u0130stanbul** adresine (Veri sorumlusu: Ömer Çelik, '
-            'vergi numarası: 2390997498) yazılı olarak iletebilirsiniz. '
-            'Başvuruda ad, soyad, iletişim bilgisi, talep konusu ve '
-            'kimliğinizi doğrulamaya yarayacak bilgiler bulunmalıdır. Gezgah '
-            'başvuruları mevzuatta öngörülen sürelerde sonuçlandırır. Talep '
-            'konusu ayrıca işlem maliyeti gerektiriyorsa mevzuatta belirlenen '
-            'ücret talep edilebilir.',
+        'Kişisel verileriniz satılmaz. Yalnızca aşağıdaki alıcılara, belirtilen amaçla sınırlı aktarılır:\na) İlgili işletme: rezervasyon talebinin yürütülmesi için ad, soyad, telefon, tarih, saat, kişi sayısı, talep notu; QR sipariş içeriği; kampanya kullanım bilgisi; işletmeye gösterilen değerlendirmeler.\nb) Hizmet sağlayıcılar: barındırma, veri tabanı, güvenlik ve içerik dağıtım, SMS, e-posta, anlık bildirim, harita, analitik, hata izleme, yapay zekâ ve mesajlaşma (WhatsApp) altyapısı sunan firmalar.\nc) Uygulama mağazaları (Apple, Google): abonelik işlemleri için.\nd) Mali müşavir, hukuk danışmanı ve denetçiler: yasal yükümlülükler ve hakların korunması için.\ne) Yetkili kamu kurumları, mahkemeler ve icra daireleri: mevzuat gereği.',
       ],
     ),
     LegalSection(
-      heading: '10. Aydınlatma metninin güncellenmesi',
+      heading: '10. Yurt dışına aktarım',
       paragraphs: [
-        'Bu Aydınlatma Metni; uygulama özellikleri, veri işleme amaçları, '
-            'üçüncü taraf sağlayıcılar, hukuki sebepler veya mevzuat '
-            'değişiklikleri nedeniyle güncellenebilir. Önemli değişiklikler '
-            'kullanıcıya uygun yöntemlerle duyurulur.',
+        'Sunucularımız ve veri tabanımız Türkiye\'dedir. Aşağıdaki sağlayıcılar yurt dışında yerleşiktir ve hizmetin gereği olarak sınırlı veri bu sağlayıcıların altyapısından geçer:\n- Cloudflare (ABD): güvenlik, saldırı önleme ve içerik dağıtımı; IP adresi ve bağlantı verileri.\n- Apple ve Google (ABD): anlık bildirim ve uygulama mağazası abonelik altyapısı; bildirim belirteci ve abonelik durumu.\n- OpenAI (ABD): Kedy yanıtlarının üretilmesi; Kedy\'ye ilettiğiniz sorgular.\n- WhatsApp LLC / Meta Platforms (ABD): WhatsApp kanalı ve mesajları; telefon numarası ve mesaj içeriği.\nBu aktarımlar KVKK m.9 uyarınca yeterlilik kararına veya Kişisel Verileri Koruma Kurulu\'nun ilan ettiği standart sözleşme gibi uygun güvencelere dayanılarak yapılır.',
+      ],
+    ),
+    LegalSection(
+      heading: '11. WhatsApp üzerinden iletişim',
+      paragraphs: [
+        'Gezgah genel duyurularını resmî WhatsApp kanalından paylaşır. Kanalı takip etmeniz isteğe bağlıdır; takip sırasında WhatsApp\'ın işlediği veriler WhatsApp\'ın kendi gizlilik koşullarına tabidir. Size WhatsApp üzerinden doğrudan mesaj gönderilmesi hâlinde telefon numaranız bu amaçla işlenir ve mesaj içeriğiyle birlikte yurt dışında yerleşik WhatsApp LLC / Meta Platforms altyapısından geçer. Tanıtım içerikli mesajlar yalnızca izniniz varsa gönderilir.',
+      ],
+    ),
+    LegalSection(
+      heading: '12. Çerezler ve benzeri teknolojiler',
+      paragraphs: [
+        'Mobil uygulamada tarayıcı çerezi yerine ağırlıklı olarak cihaz üzerinde yerel depolama (oturum ve cihaz belirteci, tercih ve önbellek kayıtları) kullanılır; web sitesinde ve QR menü sayfalarında çerezler kullanılır.\na) Zorunlu: oturum, cihaz doğrulama, güvenlik, hız sınırlama. Hizmetin çalışması için gereklidir; rızaya tabi değildir.\nb) Tercih: dil, favoriler, arama geçmişi, onay kayıtları gibi tercihlerinizin hatırlanması.\nc) Performans ve analiz: ekran kullanımı, hata ve çökme kayıtları; toplu ve istatistiki ölçüm.\nd) Pazarlama ve kişiselleştirme: yalnızca açık rıza vermişseniz kullanılır.\nÜçüncü taraf sağlayıcılar (harita, mağaza abonelik altyapısı, bildirim, analitik) kendi tanımlayıcılarını kullanabilir. Tercihlerinizi uygulama ayarlarından, cihaz ayarlarından (konum, bildirim, reklam tanımlayıcısı) ve web sitesinde tarayıcı ayarlarından veya çerez tercih panelinden yönetebilirsiniz. Uygulamayı kaldırdığınızda cihazdaki yerel kayıtlar silinir.',
+      ],
+    ),
+    LegalSection(
+      heading: '13. Saklama süreleri',
+      paragraphs: [
+        'Verileriniz, işlendikleri amaç için gerekli olan süre kadar saklanır. Süreler şu ölçütlere göre belirlenir:\na) Hesap, profil ve tercih verileri: hesabınız açık olduğu sürece saklanır; hesabınızı sildikten sonra en geç 30 gün içinde silinir veya anonim hâle getirilir.\nb) Kullanıcı içeriği (rotalar, yorumlar, görseller): siz silene veya hesabınız kapanana kadar saklanır.\nc) Rezervasyon, sipariş, kampanya kullanım ve değerlendirme kayıtları ile destek ve WhatsApp yazışmaları: bunlardan doğabilecek uyuşmazlıklar için öngörülen zamanaşımı süresi boyunca saklanır.\nd) Sözleşme onayı, açık rıza ve ticari ileti izin kayıtları: mevzuatın öngördüğü süre boyunca saklanır.\ne) Giriş ve trafik kayıtları ile Kedy sohbet geçmişi: güvenlik ve hizmetin sunulması için gerekli olan süre ve mevzuatın öngördüğü süre boyunca saklanır.\nSüre sonunda veriler silinir, yok edilir veya anonim hâle getirilir. Devam eden bir uyuşmazlık varsa ilgili veriler uyuşmazlık sonuçlanana kadar saklanır. Kimliksizleştirilmiş istatistikler süresiz tutulabilir. Belirli bir veri türünün saklama süresini info@gezgah.com adresinden öğrenebilirsiniz.',
+      ],
+    ),
+    LegalSection(
+      heading: '14. Güvenlik',
+      paragraphs: [
+        'Veriler yetkisiz erişime, kayba ve ifşaya karşı teknik ve idari tedbirlerle korunur (aktarımda şifreleme, erişim yetkilendirmesi, kayıt izleme). Bir veri ihlali hâlinde Kişisel Verileri Koruma Kurulu ve etkilenen kişiler mevzuattaki sürelerde bilgilendirilir.',
+      ],
+    ),
+    LegalSection(
+      heading: '15. Çocuklar',
+      paragraphs: [
+        '18 yaşından küçükler Platform\'u veli veya yasal temsilci gözetiminde kullanmalıdır. Bir çocuğa ait verinin veli izni olmadan işlendiğini düşünüyorsanız info@gezgah.com adresine yazabilirsiniz.',
+      ],
+    ),
+    LegalSection(
+      heading: '16. Haklarınız ve başvuru',
+      paragraphs: [
+        'KVKK m.11 uyarınca; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, işleme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini isteme, şartları oluşmuşsa silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz. Verdiğiniz açık rızaları dilediğiniz an geri alabilirsiniz.',
+        'Başvurularınızı, hesabınızda kayıtlı e-posta adresinizden info@gezgah.com adresine veya yazılı olarak yukarıdaki adrese iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz sonuçlandırılır; işlemin ayrıca bir maliyet gerektirmesi hâlinde Kurul\'un belirlediği tarifedeki ücret alınabilir.',
+      ],
+    ),
+    LegalSection(
+      heading: '17. Değişiklikler',
+      paragraphs: [
+        'Bu metin güncellenebilir. Güncel sürüm uygulamada ve gezgah.com\'da yayınlanır; önemli değişiklikler uygulama içi bildirimle ve WhatsApp kanalından duyurulur.',
       ],
     ),
   ],
-  'Çerez Politikası': [
+  'Açık Rıza Beyanları': [
     LegalSection(
-      heading: '1. Genel açıklama',
       paragraphs: [
-        'Bu Çerez Politikası, Gezgah mobil uygulaması ve web sitelerinde '
-            'kullanılan çerez ve benzeri teknolojiler (yerel depolama, cihaz '
-            'tanımlayıcıları, yazılım geliştirme kitleri) hakkında bilgi verir.',
-        '**Veri sorumlusu:** Ömer Çelik\n'
-            '**Vergi numarası:** 2390997498\n'
-            '**Adres:** Vi\u015fnezade Mah. S\u00fcleyman Seba Cad. No: 79 \u0130\u00e7 Kap\u0131 No: 1 Akaretler, Be\u015fikta\u015f - \u0130stanbul\n'
-            '**Destek e-postası:** destek@gezgah.com\n'
-            '**KVKK başvuru e-postası:** info@gezgah.com',
-        'Mobil uygulamada klasik tarayıcı çerezleri yerine ağırlıklı olarak '
-            'cihaz üzerinde yerel depolama (ör. oturum ve cihaz token\u2019ı, '
-            'tercih ve önbellek kayıtları) kullanılır. Bu metinde \u201cçerez\u201d '
-            'ifadesi bu benzer teknolojileri de kapsar.',
+        '**Sürüm:** acikriza-v2 · **Yürürlük:** 16.12.2026',
       ],
     ),
     LegalSection(
-      heading: '2. Çerez türleri ve kullanım amaçları',
       paragraphs: [
-        '**Zorunlu (teknik) çerezler:** Oturum açma, cihaz doğrulama, güvenlik, '
-            'hız sınırlama ve temel uygulama işlevlerinin çalışması için '
-            'gereklidir. Bunlar olmadan uygulama çalışmaz; bu nedenle rızaya '
-            'tabi değildir.',
-        '**Tercih çerezleri:** Dil, konum izni durumu, favoriler, arama '
-            'geçmişi, sözleşme onayı gibi tercihlerinizin hatırlanmasını '
-            'sağlar.',
-        '**Performans ve analiz çerezleri:** Hangi ekranların kullanıldığı, '
-            'hata ve çökme kayıtları, uygulama performansı gibi toplu ve '
-            'istatistiki bilgilerin ölçülmesine yardımcı olur.',
-        '**Pazarlama ve kişiselleştirme çerezleri:** Kampanya, sponsorlu mekan '
-            've öneri içeriklerinin ilgi alanlarınıza göre sunulmasında '
-            'kullanılabilir. Bu kategori açık rızanıza tabidir.',
+        'Açık rıza vermek zorunda değilsiniz. Rıza vermemeniz yalnızca ilgili özelliğin çalışmamasına yol açar; Platform\'u kullanmaya devam edersiniz. Rızanızı uygulama ayarlarından veya info@gezgah.com adresine yazarak dilediğiniz an geri alabilirsiniz. Bu beyanlar açılışta değil, ilgili özellik ilk kullanıldığında, ayrı ve önceden işaretlenmemiş olarak sunulur.',
       ],
     ),
     LegalSection(
-      heading: '3. Üçüncü taraf teknolojileri',
+      heading: '3.1. Konum (konum özelliği ilk açıldığında)',
       paragraphs: [
-        'Uygulamada harita ve konum hizmetleri, uygulama mağazası abonelik '
-            'altyapısı, bulut barındırma, bildirim gönderimi ve yapay zeka '
-            'asistanı gibi işlevler için üçüncü taraf hizmet sağlayıcıları '
-            'kullanılabilir. Bu sağlayıcılar kendi çerez ve tanımlayıcı '
-            'politikalarını uygulayabilir.',
-        'Üçüncü taraf sağlayıcıların veri işleme faaliyetleri kendi gizlilik '
-            've çerez politikalarına tabidir. Gezgah, bu sağlayıcılarla '
-            'paylaşımı hizmetin gerektirdiği ölçüde ve mevzuata uygun şekilde '
-            'gerçekleştirir.',
+        '"Yakınımdaki mekânların, etkinliklerin ve açık alanların gösterilmesi, uzaklık bilgisi sunulması ve harita deneyimi için konum verimin Gezgah tarafından işlenmesine açık rıza veriyorum."',
       ],
     ),
     LegalSection(
-      heading: '4. Çerezlerin yönetimi',
+      heading: '3.2. Kişiselleştirilmiş öneri ve pazarlama (Ayarlar ekranında)',
       paragraphs: [
-        'Cihaz ayarlarından konum, bildirim ve reklam tanımlayıcısı izinlerini '
-            'dilediğiniz zaman değiştirebilirsiniz. Uygulama içi ayarlardan '
-            'bildirim ve kişiselleştirme tercihlerinizi güncelleyebilir, açık '
-            'rızalarınızı geri alabilirsiniz.',
-        'Uygulamayı cihazınızdan kaldırdığınızda uygulama tarafından cihazınıza '
-            'yazılmış yerel kayıtlar silinir. Zorunlu teknik kayıtların '
-            'kapatılması uygulamanın çalışmasını engelleyebilir.',
-        'Web sitelerimizde tarayıcı ayarlarından çerezleri silebilir veya '
-            'engelleyebilirsiniz; bu durumda bazı işlevler sınırlı çalışabilir.',
-      ],
-    ),
-    LegalSection(
-      heading: '5. Saklama süresi',
-      paragraphs: [
-        'Çerez ve yerel kayıtlar, kullanım amacının gerektirdiği süre boyunca '
-            've mevzuatta öngörülen saklama süreleri saklı kalmak kaydıyla '
-            'tutulur. Oturum bilgileri oturum süresince, tercih kayıtları siz '
-            'değiştirene veya uygulamayı kaldırana kadar saklanır.',
-      ],
-    ),
-    LegalSection(
-      heading: '6. Haklarınız ve iletişim',
-      paragraphs: [
-        'KVKK kapsamındaki haklarınız ve çerezlere ilişkin sorularınız için '
-            '**info@gezgah.com** adresine başvurabilir, destek talepleriniz '
-            'için **destek@gezgah.com** adresine yazabilirsiniz.',
-        'Bu politika, uygulama özellikleri veya mevzuat değişiklikleri '
-            'nedeniyle güncellenebilir. Güncel metin her zaman uygulama '
-            'içinden erişilebilir.',
+        '"Favorilerim, arama geçmişim, görüntülediğim mekân ve etkinlikler ile konum tercihlerim kullanılarak bana özel kampanya, sponsorlu mekân, etkinlik ve öneri içerikleri sunulmasına ve bu amaçla pazarlama tanımlayıcılarının kullanılmasına açık rıza veriyorum."',
       ],
     ),
   ],
-  'İade ve Cayma Hakkı Sözleşmesi': [
+  'Ticari Elektronik İleti İzni': [
     LegalSection(
-      heading: '1. Hizmet sağlayıcı bilgileri',
       paragraphs: [
-        'Bu metin, Gezgah uygulaması üzerinden sunulan dijital içerik ve '
-            'abonelik hizmetlerine ilişkin iade ve cayma hakkı koşullarını '
-            'düzenler.',
-        '**Hizmet sağlayıcı:** Ömer Çelik\n'
-            '**Vergi numarası:** 2390997498\n'
-            '**Adres:** Vi\u015fnezade Mah. S\u00fcleyman Seba Cad. No: 79 \u0130\u00e7 Kap\u0131 No: 1 Akaretler, Be\u015fikta\u015f - \u0130stanbul\n'
-            '**Destek e-postası:** destek@gezgah.com',
+        '**Sürüm:** ileti-v1 · **Yürürlük:** 16.12.2026',
       ],
     ),
     LegalSection(
-      heading: '2. Hizmetin niteliği',
       paragraphs: [
-        'Gezgah Plus, uygulama içinden satın alınan **dijital içerik ve '
-            'abonelik** hizmetidir. Fiziksel ürün satışı, kargo veya teslimat '
-            'söz konusu değildir. Abonelik, satın alma işleminin tamamlanmasıyla '
-            'birlikte anında kullanıma açılır.',
-        'Abonelik süresi ve ücreti satın alma ekranında ve uygulama mağazası '
-            'üzerinden gösterilir. Abonelik, iptal edilmediği sürece dönem '
-            'sonunda otomatik olarak yenilenir.',
-      ],
-    ),
-    LegalSection(
-      heading: '3. Ödemenin tahsili ve satış kanalı',
-      paragraphs: [
-        'iOS cihazlarda abonelik bedeli **Apple App Store**, Android '
-            'cihazlarda **Google Play** üzerinden tahsil edilir. Ödeme, iade ve '
-            'iptal işlemleri ilgili uygulama mağazasının kendi kuralları ve '
-            'kullanıcı sözleşmeleri kapsamında yürütülür.',
-        'Gezgah, mağaza üzerinden yapılan tahsilatlarda ödeme bilgilerinize '
-            '(kart numarası vb.) erişmez.',
-      ],
-    ),
-    LegalSection(
-      heading: '4. Cayma hakkı ve istisnası',
-      paragraphs: [
-        'Mesafeli Sözleşmeler Yönetmeliği uyarınca, elektronik ortamda anında '
-            'ifa edilen hizmetler ile tüketiciye anında teslim edilen gayri '
-            'maddi mallara ilişkin sözleşmelerde **cayma hakkı '
-            'bulunmamaktadır**.',
-        'Gezgah Plus aboneliği satın alma anında anında kullanıma açıldığından, '
-            'kullanıma başlanmış dönem için cayma hakkı kural olarak '
-            'uygulanmaz. Bu durumu satın alma sırasında onaylamış sayılırsınız.',
-        'Buna karşın, aşağıdaki hallerde talebiniz değerlendirilerek iade '
-            'yapılabilir: hizmetin teknik bir arıza nedeniyle hiç '
-            'sunulamaması, mükerrer (çift) tahsilat veya hatalı tahsilat.',
-      ],
-    ),
-    LegalSection(
-      heading: '5. İade talebi ve süreç',
-      paragraphs: [
-        'İade talepleri öncelikle satın almanın yapıldığı uygulama mağazası '
-            'üzerinden iletilmelidir. Apple App Store için "Satın alımları '
-            'bildir" (reportaproblem.apple.com), Google Play için mağaza '
-            'içindeki iade akışı kullanılır. Nihai iade kararı ilgili mağazaya '
-            'aittir.',
-        'Mağaza sürecine ek olarak **destek@gezgah.com** adresine '
-            'yazabilirsiniz. Talebinizde kullanılan hesap bilgisi, satın alma '
-            'tarihi ve mağaza işlem/makbuz numarasını iletmeniz süreci '
-            'hızlandırır.',
-        'Onaylanan iadeler, ödemenin yapıldığı yöntem üzerinden ve ilgili '
-            'mağazanın belirlediği süreler içinde gerçekleştirilir.',
-      ],
-    ),
-    LegalSection(
-      heading: '6. Aboneliğin iptali ve otomatik yenileme',
-      paragraphs: [
-        'Aboneliğinizi dilediğiniz zaman cihazınızın uygulama mağazası hesap '
-            'ayarlarından iptal edebilirsiniz. İptal, mevcut dönemin bitiminde '
-            'geçerli olur; dönem sonuna kadar Plus özelliklerini kullanmaya '
-            'devam edersiniz.',
-        'Otomatik yenilemenin durdurulması için iptalin, dönem bitiminden en az '
-            '**24 saat önce** yapılması gerekir. Dönem başladıktan sonra '
-            'yapılan iptallerde, kullanılmayan süre için kural olarak kısmi '
-            'iade yapılmaz.',
-        'Ücretsiz deneme süresi sunulduysa, deneme bitiminden en az 24 saat '
-            'önce iptal edilmediği takdirde abonelik ücretli olarak devam eder.',
-      ],
-    ),
-    LegalSection(
-      heading: '7. Uyuşmazlıkların çözümü',
-      paragraphs: [
-        'İade ve cayma hakkına ilişkin uyuşmazlıklarda tüketiciler, parasal '
-            'sınırlara göre Tüketici Hakem Heyetlerine veya Tüketici '
-            'Mahkemelerine başvurabilir.',
-        'Bu metin, Kullanıcı Sözleşmesi ve Gizlilik Politikası ile birlikte '
-            'uygulanır. Metin, mevzuat veya hizmet koşullarındaki '
-            'değişikliklere göre güncellenebilir.',
+        '"Ömer Çelik (Gezgah) tarafından; Gezgah\'a ve Gezgah\'ta yer alan işletmelere ait kampanya, indirim, etkinlik, yenilik ve tanıtım içerikli ticari elektronik iletilerin aşağıda seçtiğim kanallardan tarafıma gönderilmesine ve iletişim bilgilerimin bu amaçla işlenmesine onay veriyorum.\n[ ] Anlık bildirim   [ ] SMS   [ ] E-posta   [ ] WhatsApp mesajı   [ ] Arama"',
+        'Bu onayı dilediğiniz an, gerekçe göstermeden ve ücretsiz olarak; uygulamadaki bildirim ayarlarından, iletide yer alan ret seçeneğinden, İleti Yönetim Sistemi üzerinden veya destek@gezgah.com adresine yazarak geri alabilirsiniz. Ret talebiniz en geç 3 iş günü içinde uygulanır.',
+        'Hesap, güvenlik, rezervasyon ve sözleşme değişikliği gibi hizmete ilişkin bilgilendirmeler ticari elektronik ileti değildir ve bu izinden bağımsız gönderilir. Gezgah\'ın WhatsApp kanalını takip etmek bu izinden ayrıdır; kanal dilediğiniz an takipten çıkarılabilir.',
       ],
     ),
   ],

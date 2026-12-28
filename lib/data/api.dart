@@ -840,38 +840,92 @@ class SozlesmeRepository {
   DateTime? _listAt;
   final Map<String, Sozlesme> _bodyCache = {};
 
+  /// Güncel metin seti (yeni-sozlesmeler.txt, 16.12.2026): eski 6 metin 2
+  /// zorunlu + 2 isteğe bağlı metne indirildi. Sunucu henüz eski seti
+  /// dönüyorsa (birleşik `aydinlatma-metni` yoksa) bu liste kullanılır ve
+  /// gövdeler uygulamaya gömülü metinlerden ([kLegalTexts]) gösterilir.
+  /// Slug ve sürümler backend'e verilenlerle aynı (SOZLESMELER_V2.md); sunucu
+  /// güncellenince onaylar yeniden sorulmaz.
+  static const List<Sozlesme> guncelSet = [
+    Sozlesme(
+      slug: 'kullanici-sozlesmesi',
+      baslik: 'Kullanıcı Sözleşmesi',
+      surum: 'kullanici-v2',
+      tip: 'zorunlu',
+      ozet: 'Hizmetin kapsamı, üyelik, rezervasyon, kampanya ve Gezgah Plus '
+          'koşulları.',
+      yururlukTarihi: '2026-12-16',
+    ),
+    Sozlesme(
+      slug: 'aydinlatma-metni',
+      baslik: 'Gizlilik ve Kişisel Veriler Aydınlatma Metni',
+      surum: 'aydinlatma-v2',
+      tip: 'zorunlu',
+      ozet: 'Hangi verilerin neden işlendiği, çerezler ve hakların.',
+      yururlukTarihi: '2026-12-16',
+    ),
+    Sozlesme(
+      slug: 'acik-riza-beyanlari',
+      baslik: 'Açık Rıza Beyanları',
+      surum: 'acikriza-v2',
+      tip: 'opsiyonel',
+      ozet: 'Konum ve kişiselleştirilmiş öneri için isteğe bağlı rızalar.',
+      yururlukTarihi: '2026-12-16',
+    ),
+    Sozlesme(
+      slug: 'ticari-ileti-izni',
+      baslik: 'Ticari Elektronik İleti İzni',
+      surum: 'ileti-v1',
+      tip: 'opsiyonel',
+      ozet: 'Kampanya ve tanıtım iletileri için isteğe bağlı izin.',
+      yururlukTarihi: '2026-12-16',
+    ),
+  ];
+
+  /// Sunucudaki liste yeni sete geçti mi (birleşik aydınlatma metni var mı)?
+  bool? _sunucuGuncel;
+
+  static List<Sozlesme> _gomulu(String? tip) =>
+      tip == null ? guncelSet : guncelSet.where((s) => s.tip == tip).toList();
+
   /// `GET /sozlesmeler` — hafif liste (gövde dönmez), `sira`'ya göre sıralı.
-  /// [tip] `zorunlu` | `opsiyonel` (verilmezse hepsi). Hata/boşta boş liste.
+  /// [tip] `zorunlu` | `opsiyonel` (verilmezse hepsi). Sunucu eski seti
+  /// dönüyorsa, hata verirse ya da boşsa güncel gömülü set ([guncelSet]).
   Future<List<Sozlesme>> liste({String? tip}) async {
     final fresh = _listAt != null && DateTime.now().difference(_listAt!) < _ttl;
-    if (tip == null && _listCache != null && fresh) return _listCache!;
+    if (_listCache != null && fresh) {
+      return tip == null
+          ? _listCache!
+          : _listCache!.where((s) => s.tip == tip).toList();
+    }
     try {
-      final res = await _dio.get(
-        '/sozlesmeler',
-        queryParameters: {'tip': ?tip},
-      );
+      final res = await _dio.get('/sozlesmeler');
       final body = res.data;
-      if (body is! Map || body['success'] != true) return const [];
+      if (body is! Map || body['success'] != true) return _gomulu(tip);
       final data = body['data'];
-      if (data is! List) return const [];
+      if (data is! List) return _gomulu(tip);
       final list = data
           .whereType<Map<String, dynamic>>()
           .map(Sozlesme.fromJson)
           .where((s) => s.slug.isNotEmpty)
           .toList();
-      if (tip == null) {
-        _listCache = list;
-        _listAt = DateTime.now();
-      }
-      return list;
+      _sunucuGuncel = list.any((s) => s.slug == 'aydinlatma-metni');
+      final kullan = _sunucuGuncel! ? list : guncelSet;
+      _listCache = kullan;
+      _listAt = DateTime.now();
+      return tip == null ? kullan : kullan.where((s) => s.tip == tip).toList();
     } catch (_) {
-      return const [];
+      return _gomulu(tip);
     }
   }
 
   /// `GET /sozlesmeler/{slug}` — tam gövde. Bulunamazsa/hata olursa `null`.
+  /// Sunucu henüz eski metin setindeyse `null` döner: çağıran gömülü güncel
+  /// metni gösterir (aynı slug sunucuda eski sürümü taşıyor olabilir).
   Future<Sozlesme?> metin(String slug) async {
     if (slug.isEmpty) return null;
+    if (_sunucuGuncel == null) await liste();
+    if (_sunucuGuncel != true) return null;
     final cached = _bodyCache[slug];
     if (cached != null) return cached;
     try {
@@ -3701,7 +3755,7 @@ class RotaRepository {
     }
   }
 
-  /// `POST /uye/rotalar` — rota oluştur (Plus gerekli). Oluşan rotayı döner.
+  /// `POST /uye/rotalar` — rota oluştur (giriş gerekli). Oluşan rotayı döner.
   Future<GeziRota> olustur({
     required String baslik,
     String? aciklama,
@@ -3722,7 +3776,7 @@ class RotaRepository {
     throw RotaException('Rota oluşturulamadı.');
   }
 
-  /// `POST /uye/rotalar/{id}/guncelle` — rota bilgisi güncelle (Plus gerekli).
+  /// `POST /uye/rotalar/{id}/guncelle` — rota bilgisi güncelle (giriş gerekli).
   Future<void> guncelle(
     int id, {
     required String baslik,
@@ -3955,7 +4009,7 @@ class RotaRepository {
     }
   }
 
-  /// `DELETE /uye/rotalar/{id}` — rota sil (Plus şartı yok).
+  /// `DELETE /uye/rotalar/{id}` — rota sil.
   Future<void> sil(int id) async {
     await _send(
       () async => _dio.delete('/uye/rotalar/$id', options: await _uyeAuth()),
@@ -3988,7 +4042,7 @@ class RotaRepository {
     }
   }
 
-  /// `POST /uye/rotalar/{id}/mekan` — sona mekan ekle (Plus gerekli). [qrId]
+  /// `POST /uye/rotalar/{id}/mekan` — sona mekan ekle (giriş gerekli). [qrId]
   /// verilirse durağa QR menü ürünü bağlanır. Yeni durak id'sini döner.
   Future<int> mekanEkle(
     int id, {
@@ -4005,7 +4059,7 @@ class RotaRepository {
     return (d['durak_id'] as num?)?.toInt() ?? 0;
   }
 
-  /// `POST /uye/rotalar/{id}/konum` — serbest **konum** durağı ekle (Plus,
+  /// `POST /uye/rotalar/{id}/konum` — serbest **konum** durağı ekle (
   /// rota-konum-durak.md). Kullanıcının bulunduğu lat/lng + opsiyonel ad/adres/
   /// yorum/görsel. Yeni durak id'sini döner. [gorselBase64] data URI/base64.
   Future<int> konumEkle(
@@ -4089,7 +4143,7 @@ class RotaRepository {
     }
   }
 
-  /// `POST /uye/rotalar/{id}/mekan` — **çoklu** durak ekle (Plus,
+  /// `POST /uye/rotalar/{id}/mekan` — **çoklu** durak ekle (
   /// rota-coklu-mekan-ekleme.md). Kısmi başarı olabilir: [eklenen] eklenen
   /// sayısı, [atlanan] eklenemeyenler (`{post_id, neden}`). Hiçbiri eklenemezse
   /// [RotaException]. Aynı `post_id` birden çok kez (farklı ürünlerle) verilebilir.
@@ -4120,7 +4174,7 @@ class RotaRepository {
   }
 
   /// `POST /uye/rotalar/{id}/mekan/guncelle` — durağın yorumunu ve/veya **ürün
-  /// kümesini** güncelle (Plus, rota-coklu-yemek.md §5). [qrIds] verilirse
+  /// kümesini** güncelle (rota-coklu-yemek.md §5). [qrIds] verilirse
   /// durağın tüm ürün listesi bununla değiştirilir (boş liste = temizle);
   /// null → ürünlere dokunma.
   Future<void> durakGuncelle(
@@ -4163,7 +4217,7 @@ class RotaRepository {
     );
   }
 
-  /// `POST /uye/rotalar/{id}/mekan/gorsel` — durağa fotoğraf yükle (Plus,
+  /// `POST /uye/rotalar/{id}/mekan/gorsel` — durağa fotoğraf yükle (
   /// rota-durak-gorsel.md). [base64] data URI/çıplak base64. Yeni görseli döner
   /// (id + url); durak başına en çok 10 (aşılırsa [RotaException]).
   Future<DurakGorsel> durakGorselYukle(
@@ -4198,7 +4252,7 @@ class RotaRepository {
   }
 
   /// `POST /uye/rotalar/{id}/mekan/urun-gorsel` — durakta seçili bir yemeğe
-  /// (ürüne) fotoğraf yükle (Plus, rota-yemek-gorsel.md). Ürün başına tek foto;
+  /// (ürüne) fotoğraf yükle (rota-yemek-gorsel.md). Ürün başına tek foto;
   /// yeni yükleme öncekini değiştirir. [base64] data URI/çıplak base64. Yeni
   /// fotoğrafın tam URL'ini döner.
   Future<String> urunGorselYukle(
@@ -4231,7 +4285,7 @@ class RotaRepository {
     );
   }
 
-  /// `DELETE /uye/rotalar/{id}/mekan` — durak sil (Plus şartı yok).
+  /// `DELETE /uye/rotalar/{id}/mekan` — durak sil.
   Future<void> durakSil(int id, {required int durakId}) async {
     await _send(
       () async => _dio.delete(
@@ -4242,12 +4296,12 @@ class RotaRepository {
     );
   }
 
-  /// `POST /uye/rotalar/{id}/sirala` — durakları sırala (Plus gerekli).
+  /// `POST /uye/rotalar/{id}/sirala` — durakları sırala (giriş gerekli).
   Future<void> sirala(int id, {required List<int> sira}) async {
     await _post('/uye/rotalar/$id/sirala', {'sira': sira});
   }
 
-  /// `POST /uye/rotalar/{id}/kapak` — kapak görseli yükle (Plus gerekli).
+  /// `POST /uye/rotalar/{id}/kapak` — kapak görseli yükle (giriş gerekli).
   /// [base64] çıplak base64 veya `data:image/...;base64,...`. Yeni kapak
   /// görselinin tam URL'ini döner (UYELIK_PLUS.md §6.2).
   Future<String> kapakYukle(int id, String base64) async {
@@ -4256,7 +4310,7 @@ class RotaRepository {
     return (d['kapak_gorsel'] as String?) ?? '';
   }
 
-  /// `DELETE /uye/rotalar/{id}/kapak` — kapak görselini kaldır (Plus şartı yok).
+  /// `DELETE /uye/rotalar/{id}/kapak` — kapak görselini kaldır.
   Future<void> kapakSil(int id) async {
     await _send(
       () async =>
@@ -4352,8 +4406,8 @@ class RotaRepository {
 
   // ---- Yardımcılar ----------------------------------------------------------
 
-  /// Üye token'lı POST; başarıda `data`'yı döner, 403'te [PlusRequiredException],
-  /// diğer hatalarda [RotaException].
+  /// Üye token'lı POST; başarıda `data`'yı döner. Giriş yoksa
+  /// [PlusRequiredException] (`girisGerekli`), diğer hatalarda [RotaException].
   Future<dynamic> _post(String path, Map<String, dynamic> data) async {
     final token = await Api.instance.uyeToken;
     if (token == null || token.isEmpty) {
@@ -4369,9 +4423,11 @@ class RotaRepository {
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
       final body = res.data;
-      if (res.statusCode == 403 || _rotaDetail(body) == 'plus_gerekli') {
-        throw PlusRequiredException(
-          _rotaMessage(body) ?? 'Bu işlem Gezgah Plus üyeliği gerektirir.',
+      // Gezi rotaları artık Plus istemiyor: 403 yalnız yetki hatasıdır
+      // (ör. başkasının rotası); paywall açılmaz, mesaj gösterilir.
+      if (res.statusCode == 403) {
+        throw RotaException(
+          _rotaMessage(body) ?? 'Bu işlem için yetkin yok.',
         );
       }
       if (body is! Map || body['success'] != true) {
@@ -4384,9 +4440,8 @@ class RotaRepository {
       rethrow;
     } on DioException catch (e) {
       if (e.response?.statusCode == 403) {
-        throw PlusRequiredException(
-          _rotaMessage(e.response?.data) ??
-              'Bu işlem Gezgah Plus üyeliği gerektirir.',
+        throw RotaException(
+          _rotaMessage(e.response?.data) ?? 'Bu işlem için yetkin yok.',
         );
       }
       throw RotaException(
@@ -4408,9 +4463,11 @@ class RotaRepository {
     try {
       final res = await run();
       final body = res.data;
-      if (res.statusCode == 403 || _rotaDetail(body) == 'plus_gerekli') {
-        throw PlusRequiredException(
-          _rotaMessage(body) ?? 'Bu işlem Gezgah Plus üyeliği gerektirir.',
+      // Gezi rotaları artık Plus istemiyor: 403 yalnız yetki hatasıdır
+      // (ör. başkasının rotası); paywall açılmaz, mesaj gösterilir.
+      if (res.statusCode == 403) {
+        throw RotaException(
+          _rotaMessage(body) ?? 'Bu işlem için yetkin yok.',
         );
       }
       if (body is! Map || body['success'] != true) {
@@ -4422,9 +4479,8 @@ class RotaRepository {
       rethrow;
     } on DioException catch (e) {
       if (e.response?.statusCode == 403) {
-        throw PlusRequiredException(
-          _rotaMessage(e.response?.data) ??
-              'Bu işlem Gezgah Plus üyeliği gerektirir.',
+        throw RotaException(
+          _rotaMessage(e.response?.data) ?? 'Bu işlem için yetkin yok.',
         );
       }
       throw RotaException(
@@ -4447,9 +4503,11 @@ class RotaRepository {
     try {
       final res = await run();
       final body = res.data;
-      if (res.statusCode == 403 || _rotaDetail(body) == 'plus_gerekli') {
-        throw PlusRequiredException(
-          _rotaMessage(body) ?? 'Bu işlem Gezgah Plus üyeliği gerektirir.',
+      // Gezi rotaları artık Plus istemiyor: 403 yalnız yetki hatasıdır
+      // (ör. başkasının rotası); paywall açılmaz, mesaj gösterilir.
+      if (res.statusCode == 403) {
+        throw RotaException(
+          _rotaMessage(body) ?? 'Bu işlem için yetkin yok.',
         );
       }
       if (body is! Map || body['success'] != true) {
@@ -4462,9 +4520,8 @@ class RotaRepository {
       rethrow;
     } on DioException catch (e) {
       if (e.response?.statusCode == 403) {
-        throw PlusRequiredException(
-          _rotaMessage(e.response?.data) ??
-              'Bu işlem Gezgah Plus üyeliği gerektirir.',
+        throw RotaException(
+          _rotaMessage(e.response?.data) ?? 'Bu işlem için yetkin yok.',
         );
       }
       throw RotaException(
@@ -4488,16 +4545,6 @@ class RotaRepository {
     return (msg is String && msg.trim().isNotEmpty) ? msg : null;
   }
 
-  String? _rotaDetail(dynamic body) {
-    if (body is! Map) return null;
-    final err = body['error'];
-    if (err is! Map) return null;
-    final d = err['details'];
-    if (d is String && d.trim().isNotEmpty) return d;
-    if (d is Map && d['plus_gerekli'] == true) return 'plus_gerekli';
-    if (d is Map && d['code'] is String) return d['code'] as String;
-    return null;
-  }
 }
 
 /// Takip (üye) — `/uye/takip*` (SOSYAL_BEGENI_TAKIP.md §2). Giriş gerekir,

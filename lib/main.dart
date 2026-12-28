@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'data/analytics_service.dart';
 import 'data/auth_service.dart';
 import 'data/device_service.dart';
 import 'data/favorites_service.dart';
@@ -50,6 +51,8 @@ Future<void> main() async {
 
   // Uygulamayı ilk açan her cihaz için anonim kimliği üret/yükle (yerel).
   UserService.instance.currentId();
+  // Google Analytics (Firebase). Ayar dosyası yoksa sessizce atlanır.
+  await AnalyticsService.instance.init();
 
   // Cihaz token'ını erkenden hazırla (üret + `POST /cihaz/kayit`). Böylece
   // ana sayfa API çağrıları (Bearer token gerektiren) token hazır olduktan
@@ -101,6 +104,7 @@ class GezgahApp extends StatelessWidget {
       title: 'Gezgah',
       // Bildirime dokununca ilgili sayfayı açabilmek için (PushService).
       navigatorKey: PushService.navigatorKey,
+      navigatorObservers: AnalyticsService.instance.observers,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       // Native tarih/saat seçiciler dahil tüm arayüz Türkçe.

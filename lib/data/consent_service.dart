@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api.dart';
-import 'legal_texts.dart';
 import 'models.dart';
 
 /// Sözleşme onayı takibi — her üye ilk girişinden sonra zorunlu sözleşmeleri
@@ -12,8 +11,8 @@ import 'models.dart';
 ///
 /// Onaylanacak metinler `GET /sozlesmeler?tip=zorunlu` ile gelir. Her `slug`
 /// için onaylanan `surum` yerelde saklanır; sunucudaki sürüm değişirse o metin
-/// yeniden onaya sunulur. Sunucuya erişilemezse uygulamaya gömülü liste
-/// ([kOnayGerekenSozlesmeler]) kullanılır.
+/// yeniden onaya sunulur. Sunucu eski metin setindeyse ya da erişilemezse
+/// güncel gömülü set ([SozlesmeRepository.guncelSet]) kullanılır.
 ///
 /// Not: Onay kaydı şu an **yalnız cihazda** tutulur; sunucu tarafında onay
 /// saklayan bir uç henüz yok (bkz. SOZLESMELER.md → "Onay takibi").
@@ -33,6 +32,10 @@ class ConsentService {
 
   /// Onaya sunulacak metinler (sunucudan; erişilemezse gömülü yedek).
   List<Sozlesme> pending = const [];
+
+  /// Üye daha önce hiçbir metni onaylamadıysa `true` (ilk giriş). `false` ise
+  /// onaylı bir metnin sürümü değişmiştir (onay penceresi başlığı buna göre).
+  bool ilkOnay = true;
 
   /// Üye oturumu geldiğinde/değiştiğinde çağrılır: zorunlu metinleri çeker ve
   /// kayıtlı onaylarla karşılaştırır.
@@ -56,6 +59,8 @@ class ConsentService {
       return;
     }
 
+    // Daha önce hiç onay yoksa ilk kez; varsa metin güncellenmiş demektir.
+    ilkOnay = saved.isEmpty;
     // Onaylanmamış ya da sürümü değişmiş metinler yeniden sunulur.
     pending = zorunlu
         .where((s) => saved[s.slug] != (s.surum.isEmpty ? 'v1' : s.surum))
@@ -67,11 +72,8 @@ class ConsentService {
   Future<List<Sozlesme>> _zorunluMetinler() async {
     final list = await SozlesmeRepository.instance.liste(tip: 'zorunlu');
     if (list.isNotEmpty) return list;
-    // Yedek: uçlar yayında değilse gömülü metinler onaya sunulur.
-    return [
-      for (final t in kOnayGerekenSozlesmeler)
-        Sozlesme(slug: 'local:$t', baslik: t, surum: 'v1'),
-    ];
+    // Yedek: güncel gömülü set (Kullanıcı Sözleşmesi + Aydınlatma Metni).
+    return SozlesmeRepository.guncelSet.where((s) => s.zorunlu).toList();
   }
 
   /// Verilen metinlerin onayını kaydeder (slug → sürüm).
